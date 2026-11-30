@@ -12,6 +12,8 @@ examples:
       test several BirdWeather stations, read as one
   fugleramme-check --detector ~/critter-cam/results/detections.log
       test a wildlife camera's detection log
+  fugleramme-check --json
+      print the results as one JSON document, for scripts and monitoring
 
 Set FUGLERAMME_LOG_LEVEL=DEBUG to also log every request it makes.
 """
@@ -19,12 +21,13 @@ Set FUGLERAMME_LOG_LEVEL=DEBUG to also log every request it makes.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from . import languages
 from .api import ApiSource, probe
@@ -54,21 +57,38 @@ def _describe(value: Any) -> str:
     return str(value)
 
 
-def _line(ok: bool, label: str, detail: str, started: float) -> None:
-    took = time.monotonic() - started
-    print(f"{_OK if ok else _FAIL} {label:<22} {detail} ({took:.1f}s)")
+class _Record(NamedTuple):
+    name: str
+    passed: bool
+    detail: str
+    seconds: float
 
 
-def _check(label: str, run) -> bool:
+class _Report:
+    """Every result, in order. Text mode also prints each as it comes in."""
+
+    def __init__(self, as_json: bool) -> None:
+        self.as_json = as_json
+        self.records: list[_Record] = []
+
+    def add(self, ok: bool, label: str, detail: str, started: float) -> None:
+        took = time.monotonic() - started
+        self.records.append(_Record(label, ok, detail, took))
+        if not self.as_json:
+            print(f"{_OK if ok else _FAIL} {label:<22} {detail} ({took:.1f}s)")
+
+    def failed(self) -> int:
+        return sum(not record.passed for record in self.records)
+
+
+def _check(report: _Report, label: str, run) -> None:
     started = time.monotonic()
     try:
-        _line(True, label, _describe(run()), started)
-        return True
+        report.add(True, label, _describe(run()), started)
     except Unavailable as error:
-        _line(False, label, str(error), started)
+        report.add(False, label, str(error), started)
     except Exception as error:  # a shape the frame cannot read is a failure too
-        _line(False, label, f"{type(error).__name__}: {error}", started)
-    return False
+        report.add(False, label, f"{type(error).__name__}: {error}", started)
 
 
 def _latest(source: Source) -> str:
@@ -91,18 +111,17 @@ def _languages(cache_dir: Path) -> list[str]:
     return offered
 
 
-def _stations(source: BirdWeatherSource) -> int:
-    """A line per station, as the admin's Detector row lists them; how many failed."""
+def _stations(report: _Report, source: BirdWeatherSource) -> None:
+    """A line per station, as the admin's Detector row lists them."""
     started = time.monotonic()
     try:
         about = source.about()
     except Unavailable as error:
-        _line(False, "reachable", str(error), started)
-        return 1
+        report.add(False, "reachable", str(error), started)
+        return
     for id_, row in about.items():
         named = str(row.get("name") or "") if row else "no such station"
-        _line(row is not None, f"station {id_}", named, started)
-    return sum(row is None for row in about.values())
+        report.add(row is not None, f"station {id_}", named, started)
 
 
 def _source(
@@ -126,20 +145,29 @@ def _kind_of(detector: str) -> tuple[str, str]:
     return with_scheme(detector), BIRDNET_GO
 
 
-def run(url: str, username: str, password: str, cache_dir: Path, kind: str = BIRDNET_GO) -> int:
+def run(
+    url: str,
+    username: str,
+    password: str,
+    cache_dir: Path,
+    kind: str = BIRDNET_GO,
+    *,
+    as_json: bool = False,
+) -> int:
     source = _source(url, username, password, kind)
     languages.use(source)
-    print(f"{url}\n")
+    report = _Report(as_json)
+    if not as_json:
+        print(f"{url}\n")
     if isinstance(source, BirdWeatherSource):
-        unreached = _stations(source)
+        _stations(report, source)
     else:
         started = time.monotonic()
         # The admin's own test, not a bare /health: it reads what the frame reads.
         # "names" is reachable - the locale list it holds back is the check below.
         state, detail = probe(url, username, password, kind)
         reachable = state in ("ok", "names")
-        _line(reachable, "reachable", detail or "answered", started)
-        unreached = int(not reachable)
+        report.add(reachable, "reachable", detail or "answered", started)
     checks = [
         ("species, 6 hours", lambda: source.species_since(6)),
         ("species, 24 hours", lambda: source.species_since(24)),
@@ -148,9 +176,26 @@ def run(url: str, username: str, password: str, cache_dir: Path, kind: str = BIR
         ("life list", lambda: _first(source)),
         ("name languages", lambda: _languages(cache_dir)),
     ]
-    passed = [_check(label, run_one) for label, run_one in checks]
-    failed = passed.count(False) + unreached
-    print(f"\n{failed} failed" if failed else "\nall good")
+    for label, run_one in checks:
+        _check(report, label, run_one)
+    failed = report.failed()
+    if as_json:
+        document = {
+            "detector": {"address": url, "kind": kind},
+            "checks": [
+                {
+                    "name": r.name,
+                    "passed": r.passed,
+                    "detail": r.detail,
+                    "seconds": round(r.seconds, 3),
+                }
+                for r in report.records
+            ],
+            "failed": failed,
+        }
+        print(json.dumps(document))
+    else:
+        print(f"\n{failed} failed" if failed else "\nall good")
     return 1 if failed else 0
 
 
@@ -166,6 +211,11 @@ def main() -> None:
     parser.add_argument("--username", default="", help="only if BirdNET-Go's client id was changed")
     parser.add_argument("--password", default="", help="BirdNET-Go's password (default: saved)")
     parser.add_argument(
+        "--json",
+        action="store_true",
+        help="print the results as one JSON document on stdout (exit code unchanged)",
+    )
+    parser.add_argument(
         "--config", type=Path, default=DEFAULT_CONFIG_PATH, help="settings file to read"
     )
     args = parser.parse_args()
@@ -180,6 +230,7 @@ def main() -> None:
     if not url:
         unset = "camera log" if kind == CAMERA else "BirdWeather station"
         sys.exit(f"No {unset} is saved: name one with --detector")
+    extra = {"as_json": True} if args.json else {}
     sys.exit(
         run(
             url,
@@ -187,6 +238,7 @@ def main() -> None:
             args.password or saved.detector_password,
             args.config.parent,
             kind,
+            **extra,
         )
     )
 

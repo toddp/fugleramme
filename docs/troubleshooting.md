@@ -99,6 +99,12 @@ In the container:
 docker compose exec fugleramme fugleramme-check --config /data/settings.json
 ```
 
+For scripts, cron jobs and dashboards, add `--json`. Stdout is then one JSON
+document with the detector's `address` and `kind` (`birdnet-go`, `birdweather`
+or `camera`), a `checks` list (`name`, `passed`, `detail`, `seconds`) and the
+`failed` count. The exit code is the same: 0 if nothing failed, otherwise 1. If
+stdout is empty or not JSON, the check itself broke - the traceback is on stderr.
+
 ## Page is empty, or the detector is unreachable
 
 Run the [check](#checking-the-connection-to-birdnet-go) first. If nothing
