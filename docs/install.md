@@ -16,7 +16,7 @@ screen straight from the pi - if you'd like to use HDMI with Lite see
 [On HDMI, Raspberry Pi OS Lite](screens.md#on-hdmi-raspberry-pi-os-lite).
 
 In Raspberry Pi Imager, set the hostname (e.g. `fugleramme`) and username (e.g.
-`admin`), enable SSH, and configure Wi-Fi.
+`admin`), enable SSH, and configure Wi-Fi. A frame with an Inky panel can be moved to another network, see [Wi-Fi](wifi.md).
 
 ## 2. SSH in
 
@@ -107,3 +107,5 @@ If Fugleramme installed BirdNET-Go for you, next up is [setting up
 BirdNET-Go](birdnetgo-config.md), so that you can get your audio source
 connected. If you pointed the frame at a BirdNET-Go you already run, you're
 good-to-go!
+
+Giving it away? See [giving it as a gift](gift.md), once it works.

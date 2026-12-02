@@ -43,7 +43,7 @@ volumes:
 ```
 
 `docker compose up -d`, then the kiosk is on `:8080` and the admin on
-`:8080/admin`. `TZ` sets the frame's date on a plate, and defaults to UTC.
+`:8080/admin`. `TZ` sets the frame's date on a plate and when **Today (since midnight)** begins, and defaults to UTC.
 
 > [!NOTE]
 > `127.0.0.1` inside a container is the container itself. Point it at your
@@ -70,7 +70,8 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_WEB_PORTRAIT: "false"
       FUGLERAMME_ROTATION: 0                         # 0 | 90 | 180 | 270
       FUGLERAMME_EXTERNAL_PANEL: "false"             # serve /frame.e6 for an external e-ink panel
-      FUGLERAMME_LOOKBACK_HOURS: 24                  # 0.25 … 720, or 0 for all time
+      FUGLERAMME_EXTERNAL_PANEL_SIZE: "13.3"         # 4 | 5.7 | 7.3 | 7.5 | 13.3 inches
+      FUGLERAMME_LOOKBACK_HOURS: 24                  # 0.25 … 720, -1 since midnight, or 0 for all time
       FUGLERAMME_REFRESH_MINUTES: 0                  # 0 | 5 | 10 | 15 | 30 | 60
       FUGLERAMME_SPECIES_LIMIT: 40                   # 0 for no limit
       FUGLERAMME_RANKING: heard                      # heard | rarest | rarest_ever
@@ -78,6 +79,7 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_STYLE: classic
       FUGLERAMME_SHOW_NAMES: "true"
       FUGLERAMME_NAME_KEY: "false"                   # numbered key instead of names beside the birds
+      FUGLERAMME_NAME_KEY_FIRST: "false"             # the key left of the birds, or above them in portrait
       FUGLERAMME_PRIMARY_LANGUAGE: nb                # a BirdNET-Go locale, or sci
       FUGLERAMME_SECONDARY_LANGUAGE: ""              # empty for none
       FUGLERAMME_LABEL_FONT: gentium                 # gentium | garamond | cormorant | baskerville | playfair | alegreya | bitter
@@ -98,9 +100,10 @@ hand-edited settings file).
 Use the seed values to bring a fresh frame up the way you want it, and the admin page for
 everything afterwards. To start over, delete the volume (no detections will be lost - only your settings).
 
-Two more variables are not settings, so they apply on every start:
-`FUGLERAMME_DETECTOR_TIMEOUT` (seconds to wait for BirdNET-Go, default 30) and
-`FUGLERAMME_LOG_LEVEL` (`DEBUG` logs every request to it).
+Three more variables are not settings, so they apply on every start:
+`FUGLERAMME_DETECTOR_TIMEOUT` (seconds to wait for BirdNET-Go, default 30),
+`FUGLERAMME_LOG_LEVEL` (`DEBUG` logs every request to it) and
+`FUGLERAMME_BASE_PATH` (serves the frame [under a path](operations.md#under-a-path)).
 
 ## The volume
 

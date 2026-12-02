@@ -1,4 +1,8 @@
 {
+  "birds/acanthagenys-rufogularis.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n223/mode/1up"
+  },
   "birds/acanthis-cabaret.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIILesser_Redpole.jpg"
@@ -14,6 +18,14 @@
   "birds/acanthiza-pusilla.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285944"
+  },
+  "birds/acanthorhynchus-superciliosus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14082"
+  },
+  "birds/acanthorhynchus-tenuirostris.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14086"
   },
   "birds/accipiter-nisus-2.webp": {
     "source": "vonwright",
@@ -87,6 +99,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVSpotted_Sandpiper.jpg"
   },
+  "birds/aechmophorus-occidentalis.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n174/mode/1up"
+  },
   "birds/aegithalos-caudatus-2.webp": {
     "source": "vonwright",
     "url": "https://www.rawpixel.com/image/8864445/long-tailed-tit-1828-wilhelm-von-wright"
@@ -111,6 +127,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsIEuropeITengmalms_Owl.jpg"
   },
+  "birds/aegotheles-cristatus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15170"
+  },
   "birds/aegypius-monachus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeICinerousVulture.jpg"
@@ -131,9 +151,21 @@
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-67-red-winged-starling.jpg"
   },
+  "birds/agelaius-tricolor.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:388_I._Nuttall%27s_Starling_-_2._Yellow-headed_Troopial_-_3._Bullock%27s_Oriole.jpg"
+  },
   "birds/aix-galericulata.webp": {
     "source": "dorbigny",
     "url": "https://commons.wikimedia.org/wiki/File%3AAix_galericulata%28Mandarin_duck%29%2C_Pelecanus_%28Pelican%29.jpg"
+  },
+  "birds/aix-sponsa-2.webp": {
+    "source": "edwards",
+    "url": "https://archive.org/details/naturalhistoryof21747edwa/page/n155"
+  },
+  "birds/aix-sponsa.webp": {
+    "source": "catesby",
+    "url": "https://archive.org/details/mobot31753000502945/page/n204"
   },
   "birds/alauda-arvensis.webp": {
     "source": "vonwright",
@@ -179,6 +211,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVRed-legged_Partridge.jpg"
   },
+  "birds/alectura-lathami.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13588"
+  },
   "birds/alisterus-scapularis.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13828"
@@ -194,6 +230,14 @@
   "birds/amaurornis-phoenicurus.webp": {
     "source": "gould",
     "url": "https://archive.org/details/BirdsAsiaJohnGoVIIGoul/page/n275"
+  },
+  "birds/ammodramus-savannarum.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/annualreport6631912newy/page/n706/mode/1up"
+  },
+  "birds/amphispiza-bilineata.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore151913nati/page/n265/mode/1up"
   },
   "birds/anarhynchus-alexandrinus-2.webp": {
     "source": "vonwright",
@@ -235,6 +279,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Teal.jpg"
   },
+  "birds/anas-gracilis.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia4math/page/n144/mode/1up"
+  },
   "birds/anas-platyrhynchos-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00029.jpg"
@@ -247,9 +295,25 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00028.jpg"
   },
+  "birds/anas-platyrhynchos-5.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:240._The_Mallard_(Anas_boschas)._241._The_Black_Duck_(Anas_obscura)_(NYPL_b14505696-113650).tiff"
+  },
   "birds/anas-platyrhynchos.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Wild_Duck.jpg"
+  },
+  "birds/anas-rubripes-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:240._The_Mallard_(Anas_boschas)._241._The_Black_Duck_(Anas_obscura)_(NYPL_b14505696-113650).tiff"
+  },
+  "birds/anas-rubripes.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n322/mode/1up"
+  },
+  "birds/anas-superciliosa.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13128"
   },
   "birds/anas-zonorhyncha.webp": {
     "source": "siebold",
@@ -258,6 +322,18 @@
   "birds/andropadus-importunus.webp": {
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Andropadus_importunus_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16400045.tif"
+  },
+  "birds/anhinga-anhinga-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n589/mode/1up"
+  },
+  "birds/anhinga-anhinga-3.webp": {
+    "source": "vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Plotus_melanogaster_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18000029.tif"
+  },
+  "birds/anhinga-anhinga.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:316_Black-bellied_Darter.jpg"
   },
   "birds/anous-stolidus.webp": {
     "source": "gould",
@@ -339,6 +415,10 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48703039"
   },
+  "birds/anthochaera-lunulata.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14102"
+  },
   "birds/anthus-campestris-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00219.jpg"
@@ -358,6 +438,10 @@
   "birds/anthus-hodgsoni.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoIVGoul_0268.jpg"
+  },
+  "birds/anthus-novaeseelandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav3Goul/page/n299/mode/1up"
   },
   "birds/anthus-petrosus-2.webp": {
     "source": "vonwright",
@@ -379,6 +463,14 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRichards_Pipit.jpg"
   },
+  "birds/anthus-rubescens-2.webp": {
+    "source": "dresser",
+    "url": "https://archive.org/details/historyofbirdsof13dres/page/n433/mode/1up"
+  },
+  "birds/anthus-rubescens.webp": {
+    "source": "audubon",
+    "url": "https://www.audubon.org/art/birds-of-america/brown-lark"
+  },
   "birds/anthus-spinoletta-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00090.jpg"
@@ -394,6 +486,22 @@
   "birds/anthus-trivialis.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIITree_Pipit.jpg"
+  },
+  "birds/antigone-canadensis.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr05audu"
+  },
+  "birds/antrostomus-carolinensis.webp": {
+    "source": "catesby",
+    "url": "https://commons.wikimedia.org/wiki/File:Caprimulgus_carolinensis_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16700053.tif"
+  },
+  "birds/antrostomus-vociferus-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:82_Whip-poor-will.jpg"
+  },
+  "birds/antrostomus-vociferus.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v5"
   },
   "birds/aphelocoma-californica-2.webp": {
     "source": "fuertes",
@@ -446,6 +554,14 @@
   "birds/aquila-heliaca.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:Aquila_Imperialis_by_John_Gould.jpg"
+  },
+  "birds/archilochus-alexandri-2.webp": {
+    "source": "cassin",
+    "url": "https://archive.org/details/illustrationsofb00cass/page/n197/mode/1up"
+  },
+  "birds/archilochus-alexandri.webp": {
+    "source": "gould",
+    "url": "https://commons.wikimedia.org/wiki/File:MonographTrochi3Goul_0072.jpg"
   },
   "birds/archilochus-colubris.webp": {
     "source": "fuertes",
@@ -503,9 +619,17 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVTurnstone.jpg"
   },
+  "birds/arremonops-rufivirgatus.webp": {
+    "source": "lawrence",
+    "url": "https://archive.org/details/annalsoflyceumof51852lyce/page/n604/mode/1up"
+  },
   "birds/artamus-leucorynchus.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15042"
+  },
+  "birds/artemisiospiza-nevadensis.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore151913nati/page/n265/mode/1up"
   },
   "birds/asio-flammeus-2.webp": {
     "source": "vonwright",
@@ -546,6 +670,26 @@
   "birds/athene-noctua.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeILittle_Owl.jpg"
+  },
+  "birds/auriparus-flaviceps.webp": {
+    "source": "lawrence",
+    "url": "https://archive.org/details/annalsoflyceumof51852lyce/page/n604/mode/1up"
+  },
+  "birds/aythya-affinis.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n416/mode/1up"
+  },
+  "birds/aythya-americana.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n409/mode/1up"
+  },
+  "birds/aythya-collaris-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n422/mode/1up"
+  },
+  "birds/aythya-collaris.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:255._The_Bastard_Broadbill_(Fuligula_rufitorques)._256._The_Canvass-back_(Fuligula_varisneria)_(NYPL_b14505696-113657).tiff"
   },
   "birds/aythya-ferina-2.webp": {
     "source": "vonwright",
@@ -595,6 +739,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVWhite-eyed_Duck.jpg"
   },
+  "birds/aythya-valisineria.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:255._The_Bastard_Broadbill_(Fuligula_rufitorques)._256._The_Canvass-back_(Fuligula_varisneria)_(NYPL_b14505696-113657).tiff"
+  },
   "birds/baeolophus-bicolor-2.webp": {
     "source": "werner",
     "url": "https://commons.wikimedia.org/wiki/File:Parus_bicolor_-_1842-1848_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16100157.tif"
@@ -602,6 +750,14 @@
   "birds/baeolophus-bicolor.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:39_Crested_Titmouse.jpg"
+  },
+  "birds/baeolophus-inornatus.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore17nati/page/n375/mode/1up"
+  },
+  "birds/barnardius-zonarius.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13820"
   },
   "birds/bartramia-longicauda.webp": {
     "source": "gould",
@@ -626,6 +782,14 @@
   "birds/bostrychia-hagedash.webp": {
     "source": "finchdavies",
     "url": "https://commons.wikimedia.org/wiki/File:HagedashiaHagedashDavies.jpg"
+  },
+  "birds/botaurus-exilis.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/db348800-c60d-012f-fede-58d385a7bc34"
+  },
+  "birds/botaurus-lentiginosus-2.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/db348800-c60d-012f-fede-58d385a7bc34"
   },
   "birds/botaurus-lentiginosus.webp": {
     "source": "gould",
@@ -711,6 +875,14 @@
     "source": "audubon",
     "url": "https://www.audubon.org/sites/default/files/boa/illustration/plate-61-great-horned-owl.jpg"
   },
+  "birds/bucephala-albeola-2.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/510d47d9-76d6-a3d9-e040-e00a18064a99"
+  },
+  "birds/bucephala-albeola.webp": {
+    "source": "morris",
+    "url": "https://archive.org/details/britishgamebirds00morr/page/n383/mode/1up"
+  },
   "birds/bucephala-clangula-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00156.jpg"
@@ -795,9 +967,29 @@
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-372-common-buzzard.jpg"
   },
+  "birds/butorides-virescens.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/dad79380-c60d-012f-1be4-58d385a7bc34"
+  },
   "birds/cacatua-galerita.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48400934"
+  },
+  "birds/cacatua-sanguinea.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav5Goul/page/n19/mode/1up"
+  },
+  "birds/cacomantis-flabelliformis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13986"
+  },
+  "birds/cacomantis-variolosus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n359/mode/1up"
+  },
+  "birds/calamospiza-melanocorys.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:390_I._Lark_Finch_-_2._Prairie_Finch_-_3._Brown_Song_Sparrow.jpg"
   },
   "birds/calandrella-brachydactyla.webp": {
     "source": "gould",
@@ -887,6 +1079,14 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Sandpiper.jpg"
   },
+  "birds/calidris-minutilla-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:207,_208._Wilson%27s_Sandpiper_(Tringa_pusilla)_(NYPL_b14505696-113634).tiff"
+  },
+  "birds/calidris-minutilla.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:207,_208._Wilson%27s_Sandpiper_(Tringa_pusilla)_(NYPL_b14505696-113634).tiff"
+  },
   "birds/calidris-pugnax-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00050.jpg"
@@ -939,6 +1139,10 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/california-partridge"
   },
+  "birds/callocephalon-fimbriatum.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13840"
+  },
   "birds/calonectris-diomedea-2.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14750436402).jpg"
@@ -971,9 +1175,17 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_by_Elizabeth_Gould_for_Birds_of_Australia,_digitally_enhanced_from_rawpixel%27s_own_facsimile_book351.jpg"
   },
+  "birds/campylorhynchus-brunneicapillus.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1916)_(14753070394).jpg"
+  },
   "birds/canachites-canadensis.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(Eaton)#/media/File:Annual_report_(1909)_(14776306752).jpg"
+  },
+  "birds/caprimulgus-asiaticus.webp": {
+    "source": "hardwicke",
+    "url": "https://www.biodiversitylibrary.org/page/45959694"
   },
   "birds/caprimulgus-europaeus-2.webp": {
     "source": "vonwright",
@@ -987,6 +1199,14 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIEuropean_Goatsucker.jpg"
   },
+  "birds/caprimulgus-indicus.webp": {
+    "source": "hardwicke",
+    "url": "https://www.biodiversitylibrary.org/page/45959694"
+  },
+  "birds/caprimulgus-macrurus.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48200524"
+  },
   "birds/caprimulgus-pectoralis.webp": {
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Caprimulgus_pectoralis_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16700045.tif"
@@ -994,6 +1214,26 @@
   "birds/caprimulgus-ruficollis.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRed-collared_Goatsucker.jpg"
+  },
+  "birds/cardellina-canadensis-2.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
+  },
+  "birds/cardellina-canadensis.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:5_Bonaparte%27s_Flycatcher.jpg"
+  },
+  "birds/cardellina-pusilla-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr02audu/page/n35/mode/1up"
+  },
+  "birds/cardellina-pusilla-3.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni01daws/page/n760/mode/1up"
+  },
+  "birds/cardellina-pusilla.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
   },
   "birds/cardinalis-cardinalis-2.webp": {
     "source": "audubon",
@@ -1022,6 +1262,26 @@
   "birds/cathartes-aura.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/turkey-buzzard"
+  },
+  "birds/catharus-fuscescens.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._145)_(8572287264).jpg"
+  },
+  "birds/catharus-guttatus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:58_Hermit_Thrush.jpg"
+  },
+  "birds/catharus-minimus-2.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n346/mode/1up"
+  },
+  "birds/catharus-minimus.webp": {
+    "source": "keulemans",
+    "url": "https://archive.org/details/mobot31753003757629/page/n442/mode/1up"
+  },
+  "birds/catharus-ustulatus-2.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n346/mode/1up"
   },
   "birds/catharus-ustulatus.webp": {
     "source": "dresser",
@@ -1087,9 +1347,21 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIISilky_Warbler.jpg"
   },
+  "birds/chaetura-pelagica-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:158_American_Swift.jpg"
+  },
+  "birds/chaetura-pelagica.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:158_American_Swift.jpg"
+  },
   "birds/charadrius-hiaticula.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVRingDottrell.jpg"
+  },
+  "birds/charadrius-semipalmatus.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr05audu/page/n302/mode/1up"
   },
   "birds/charadrius-vociferus-2.webp": {
     "source": "audubon",
@@ -1139,6 +1411,18 @@
     "source": "siebold",
     "url": "https://archive.org/details/faunajaponicasi4sieb/page/n282"
   },
+  "birds/chondestes-grammacus-2.webp": {
+    "source": "bonaparte",
+    "url": "https://commons.wikimedia.org/wiki/File:Alexander_Lawson_after_Titian_Ramsay_Peale,_Female_Crow_Blackbird,_Orange-Crowned_Warbler,_Lark_Finch,_NGA_53858.jpg"
+  },
+  "birds/chondestes-grammacus-3.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr03audu/page/n105/mode/1up"
+  },
+  "birds/chondestes-grammacus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:390_I._Lark_Finch_-_2._Prairie_Finch_-_3._Brown_Song_Sparrow.jpg"
+  },
   "birds/chordeiles-minor-2.webp": {
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-147-night-hawk.jpg"
@@ -1150,6 +1434,18 @@
   "birds/chroicocephalus-genei.webp": {
     "source": "bonaparte",
     "url": "https://archive.org/details/Iconografiadellt1c1Bona/page/n367"
+  },
+  "birds/chroicocephalus-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13084"
+  },
+  "birds/chroicocephalus-philadelphia-2.webp": {
+    "source": "lilford",
+    "url": "https://archive.org/details/colouredfigureso06lilf_0/page/n83/mode/1up"
+  },
+  "birds/chroicocephalus-philadelphia.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n595/mode/1up"
   },
   "birds/chroicocephalus-ridibundus-2.webp": {
     "source": "vonwright",
@@ -1247,6 +1543,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIFan-tail_Warbler.jpg"
   },
+  "birds/cistothorus-palustris.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
   "birds/clamator-glandarius.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIGreat_Spotted_Cuckoo.jpg"
@@ -1311,9 +1611,17 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00004.jpg"
   },
+  "birds/coccyzus-americanus-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:30.The_Yellow-billed_Cuckoo_(Coccyzus_americanus)._31._The_Black-billed_Cuckoo_(Coccyzus_erythrophthalmus)_(NYPL_b14505696-113556).tiff"
+  },
   "birds/coccyzus-americanus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:Coccyzus_Americanus_by_John_Gould.jpg"
+  },
+  "birds/coccyzus-erythropthalmus.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:30.The_Yellow-billed_Cuckoo_(Coccyzus_americanus)._31._The_Black-billed_Cuckoo_(Coccyzus_erythrophthalmus)_(NYPL_b14505696-113556).tiff"
   },
   "birds/colaptes-auratus-2.webp": {
     "source": "audubon",
@@ -1330,6 +1638,10 @@
   "birds/colius-striatus.webp": {
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Colius_striatus_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19300017.tif"
+  },
+  "birds/colluricincla-harmonica.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14870"
   },
   "birds/coloeus-monedula-2.webp": {
     "source": "vonwright",
@@ -1375,6 +1687,14 @@
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18431073241).jpg"
   },
+  "birds/contopus-sordidulus-2.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n242/mode/1up"
+  },
+  "birds/contopus-sordidulus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:434_I._Little_Tyrant_Fly-catcher_-_2._Small-headed_Fly-catcher_-_3._Blue_Mountain_Warbler_-_4._Bartran%27s_Vireo_-_5._Short-legged_Pewee_-_6._Rocky_Mountain_Fly-catcher.jpg"
+  },
   "birds/contopus-virens.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/wood-pewee"
@@ -1410,6 +1730,10 @@
   "birds/coracina-novaehollandiae.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14954"
+  },
+  "birds/coragyps-atratus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:106_Black_Vulture_or_Carrion_Crow.jpg"
   },
   "birds/corthylio-calendula-2.webp": {
     "source": "audubon",
@@ -1475,9 +1799,17 @@
     "source": "gronvold",
     "url": "https://archive.org/details/birdsaustraliaxiimath/page/n531/mode/1up"
   },
+  "birds/corvus-ossifragus-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustration_from_Birds_of_America_(1827)_by_John_James_Audubon,_digitally_enhanced_by_rawpixel-com_146.jpg"
+  },
   "birds/corvus-ossifragus.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Birds_of_New_York_(Plate_72)_(6901490174).jpg"
+  },
+  "birds/coturnicops-noveboracensis.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:225.The_New_York_Rail_(Ortygometra_noveboracensis)._226._The_Brown_Pelican_(Pelecanus_fuscus)_(NYPL_b14505696-113643).tiff"
   },
   "birds/coturnix-coturnix-2.webp": {
     "source": "vonwright",
@@ -1603,9 +1935,13 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIAzure_Tit.jpg"
   },
+  "birds/cyanocitta-cristata-2.webp": {
+    "source": "vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Cyanurus_cristatus_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15700031.tif"
+  },
   "birds/cyanocitta-cristata.webp": {
     "source": "audubon",
-    "url": "https://media.audubon.org/boa_illustration/plate-102-blue-jay.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:102_Blue_Jay.jpg"
   },
   "birds/cyanocitta-stelleri-2.webp": {
     "source": "hines",
@@ -1642,6 +1978,14 @@
   "birds/cygnus-atratus.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav7Goul/page/n31/mode/1up"
+  },
+  "birds/cygnus-buccinator-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n288/mode/1up"
+  },
+  "birds/cygnus-buccinator.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n291/mode/1up"
   },
   "birds/cygnus-columbianus.webp": {
     "source": "gould",
@@ -1719,9 +2063,41 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00188.jpg"
   },
+  "birds/dendrocygna-autumnalis.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:A_natural_history_of_the_ducks_(Plate_11)_(8230112548).jpg"
+  },
   "birds/dessonornis-caffer.webp": {
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Bessonornis_bicolor_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16300353.tif"
+  },
+  "birds/dicrurus-bracteatus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14846"
+  },
+  "birds/diopsittaca-nobilis-2.webp": {
+    "source": "martinet",
+    "url": "https://archive.org/details/planchesenlumin02mart/page/n140/mode/1up"
+  },
+  "birds/diopsittaca-nobilis-3.webp": {
+    "source": "brehm",
+    "url": "https://commons.wikimedia.org/wiki/File:Conurus_nobilis_-_1842-1855_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18500141.tif"
+  },
+  "birds/diopsittaca-nobilis.webp": {
+    "source": "martinet",
+    "url": "https://archive.org/details/planchesenlumin05mart/page/407/mode/1up"
+  },
+  "birds/dolichonyx-oryzivorus-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:54_Rice_Bird.jpg"
+  },
+  "birds/dolichonyx-oryzivorus-3.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
+  "birds/dolichonyx-oryzivorus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:54_Rice_Bird.jpg"
   },
   "birds/dryobates-minor-2.webp": {
     "source": "vonwright",
@@ -1735,9 +2111,17 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIILesser_Spotted_Woodpecker.jpg"
   },
+  "birds/dryobates-nuttallii.webp": {
+    "source": "emory",
+    "url": "https://www.biodiversitylibrary.org/page/28878984"
+  },
   "birds/dryobates-pubescens.webp": {
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-112-downy-woodpecker.jpg"
+  },
+  "birds/dryobates-scalaris.webp": {
+    "source": "emory",
+    "url": "https://www.biodiversitylibrary.org/page/28878984"
   },
   "birds/dryocopus-martius-2.webp": {
     "source": "vonwright",
@@ -1755,13 +2139,37 @@
     "source": "fuertes",
     "url": "https://www.flickr.com/photos/internetarchivebookimages/18425305152/"
   },
+  "birds/dumetella-carolinensis-3.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
   "birds/dumetella-carolinensis.webp": {
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-128-cat-bird.jpg"
   },
+  "birds/egretta-caerulea.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n198/mode/1up"
+  },
   "birds/egretta-garzetta.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Egret.jpg"
+  },
+  "birds/egretta-novaehollandiae.webp": {
+    "source": "keulemans",
+    "url": "https://archive.org/details/birdsaustralia3math/page/n588/mode/1up"
+  },
+  "birds/egretta-thula.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/dad79380-c60d-012f-1be4-58d385a7bc34"
+  },
+  "birds/egretta-tricolor-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n208/mode/1up"
+  },
+  "birds/egretta-tricolor.webp": {
+    "source": "gosse",
+    "url": "https://archive.org/details/Illustrationsbi00Goss/page/n96/mode/1up"
   },
   "birds/elanoides-forficatus.webp": {
     "source": "gould",
@@ -1879,6 +2287,22 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIReed_Bunting.jpg"
   },
+  "birds/empidonax-difficilis.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n326/mode/1up"
+  },
+  "birds/empidonax-hammondii.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n326/mode/1up"
+  },
+  "birds/empidonax-minimus.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n242/mode/1up"
+  },
+  "birds/empidonax-virescens.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:144_Small_Green_Crested_Flycatcher.jpg"
+  },
   "birds/entomyzon-cyanotis.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14054"
@@ -1886,6 +2310,10 @@
   "birds/eolophus-roseicapilla.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48400946"
+  },
+  "birds/eopsaltria-australis.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48285759"
   },
   "birds/eremophila-alpestris.webp": {
     "source": "vonwright",
@@ -1902,6 +2330,10 @@
   "birds/estrilda-astrild.webp": {
     "source": "keulemans",
     "url": "https://archive.org/details/onzevogelsinhuis01keul/page/n299/mode/1up"
+  },
+  "birds/eudocimus-albus.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n80/mode/1up"
   },
   "birds/eudromias-morinellus-2.webp": {
     "source": "vonwright",
@@ -1931,9 +2363,37 @@
     "source": "martinet",
     "url": "https://commons.wikimedia.org/wiki/File:Eudynamys_horonata_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18800311.tif"
   },
+  "birds/euphagus-carolinus-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore23nati/page/n305/mode/1up"
+  },
+  "birds/euphagus-carolinus.webp": {
+    "source": "audubon",
+    "url": "https://media.audubon.org/boa_illustration/plate-157-rusty-grakle.jpg"
+  },
+  "birds/euphagus-cyanocephalus-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore23nati/page/n305/mode/1up"
+  },
+  "birds/euphagus-cyanocephalus-3.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore23nati/page/n305/mode/1up"
+  },
+  "birds/euphagus-cyanocephalus.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr07audu/page/n499/mode/1up"
+  },
   "birds/euplectes-orix.webp": {
     "source": "hahn",
     "url": "https://commons.wikimedia.org/wiki/File:Ploceus_oryx_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15900083.tif"
+  },
+  "birds/eurystomus-orientalis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15106"
+  },
+  "birds/falco-berigora.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia5math/page/n322/mode/1up"
   },
   "birds/falco-biarmicus.webp": {
     "source": "gould",
@@ -2127,6 +2587,14 @@
     "source": "whitaker",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Tunisia%3B_being_a_history_of_the_birds_found_in_the_regency_of_Tunis_(1905)_(20358881726).jpg"
   },
+  "birds/gallinago-delicata-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:219._The_Willet_(Totanus_semipalmatus)._220._The_American_Snipe_(Scolopax_wilsoni)_(NYPL_b14505696-113640).tiff"
+  },
+  "birds/gallinago-delicata.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1909)_(14753623136).jpg"
+  },
   "birds/gallinago-gallinago-2.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVGrey_Snipe.jpg"
@@ -2154,6 +2622,18 @@
   "birds/gallinula-chloropus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Gallinule.jpg"
+  },
+  "birds/gallinula-galeata-2.webp": {
+    "source": "frohawk",
+    "url": "https://archive.org/details/AvesHawaiienses00Wils/page/n313"
+  },
+  "birds/gallinula-galeata.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr05audu/page/n184/mode/1up"
+  },
+  "birds/gallinula-tenebrosa.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav6Goul/page/n299/mode/1up"
   },
   "birds/gallirallus-philippensis.webp": {
     "source": "gould",
@@ -2207,6 +2687,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRed-throated_Diver.jpg"
   },
+  "birds/gavicalis-virescens.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14198"
+  },
   "birds/gelochelidon-nilotica.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeV_Gull-billed_Tern.jpg"
@@ -2219,6 +2703,10 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13608"
   },
+  "birds/geopelia-placida.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13604"
+  },
   "birds/geothlypis-formosa-2.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/kentucky-warbler"
@@ -2227,9 +2715,25 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/kentucky-warbler"
   },
+  "birds/geothlypis-philadelphia.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
   "birds/geothlypis-trichas.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/roscoes-yellow-throat"
+  },
+  "birds/gerygone-fusca.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14778"
+  },
+  "birds/gerygone-mouki-2.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14782"
+  },
+  "birds/gerygone-mouki.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14782"
   },
   "birds/glareola-pratincola.webp": {
     "source": "gould",
@@ -2315,6 +2819,14 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/purple-finch"
   },
+  "birds/halcyon-smyrnensis-2.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/37485838"
+  },
+  "birds/halcyon-smyrnensis.webp": {
+    "source": "keulemans",
+    "url": "https://www.biodiversitylibrary.org/page/43064736"
+  },
   "birds/haliaeetus-albicilla-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00301.jpg"
@@ -2343,6 +2855,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIWhite-headed_Eagle.jpg"
   },
+  "birds/haliastur-sphenurus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav1Goul/page/n155/mode/1up"
+  },
   "birds/helmitheros-vermivorum.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/worm-eating-warbler"
@@ -2370,6 +2886,14 @@
   "birds/himantopus-himantopus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLong-legged_Plover.jpg"
+  },
+  "birds/himantopus-mexicanus-2.webp": {
+    "source": "keulemans",
+    "url": "https://archive.org/details/avifaunaLaysannplatRoth/page/n162/mode/1up"
+  },
+  "birds/himantopus-mexicanus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Black-Necked_Stillt._Male_(NYPL_b13559627-108617).tiff"
   },
   "birds/hippolais-icterina-2.webp": {
     "source": "desmurs",
@@ -2403,6 +2927,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVHarlequin_Duck.jpg"
   },
+  "birds/horornis-diphone.webp": {
+    "source": "siebold",
+    "url": "https://www.biodiversitylibrary.org/page/53188877"
+  },
   "birds/hydrobates-pelagicus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVFork-tailed_Storm_Petrel_Common_Storm_Petrel.jpg"
@@ -2423,6 +2951,18 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCaspian_Tern.jpg"
   },
+  "birds/hylocichla-mustelina-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:73_Wood_Thrush.jpg"
+  },
+  "birds/hylocichla-mustelina-3.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdsofnewyork02eat/page/n796/mode/1up"
+  },
+  "birds/hylocichla-mustelina.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:73_Wood_Thrush.jpg"
+  },
   "birds/ichthyaetus-audouinii.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVAudouins_Gull.jpg"
@@ -2430,6 +2970,78 @@
   "birds/ichthyaetus-melanocephalus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVBlack-headed_Gull.jpg"
+  },
+  "birds/icteria-virens-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:137_Yellow-breasted_Chat.jpg"
+  },
+  "birds/icteria-virens-3.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:137_Yellow-breasted_Chat.jpg"
+  },
+  "birds/icteria-virens-4.webp": {
+    "source": "prr",
+    "url": "https://archive.org/details/reportsofexplora61857unit/page/n536/mode/1up"
+  },
+  "birds/icteria-virens-5.webp": {
+    "source": "vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Icteria_virens_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600285.tif"
+  },
+  "birds/icteria-virens.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:137_Yellow-breasted_Chat.jpg"
+  },
+  "birds/icterus-bullockii-2.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcalif192301daws/page/n140/mode/1up"
+  },
+  "birds/icterus-bullockii-3.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:433_I._Bullock%27s_Oriole_-_2._Baltimore_Oriole_-_3._Mexican_Goldfinch_-_4._Varied_Thrush_-_5._Common_Water_Thrush.jpg"
+  },
+  "birds/icterus-bullockii-4.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:433_I._Bullock%27s_Oriole_-_2._Baltimore_Oriole_-_3._Mexican_Goldfinch_-_4._Varied_Thrush_-_5._Common_Water_Thrush.jpg"
+  },
+  "birds/icterus-bullockii-5.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr04audu/page/n63/mode/1up"
+  },
+  "birds/icterus-bullockii.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:388_I._Nuttall%27s_Starling_-_2._Yellow-headed_Troopial_-_3._Bullock%27s_Oriole.jpg"
+  },
+  "birds/icterus-cucullatus.webp": {
+    "source": "cassin",
+    "url": "https://archive.org/details/illustrationsofb00cass/page/n70/mode/1up"
+  },
+  "birds/icterus-galbula-2.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird_lore_(1922)_(14747962941).jpg"
+  },
+  "birds/icterus-galbula-3.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:433_I._Bullock%27s_Oriole_-_2._Baltimore_Oriole_-_3._Mexican_Goldfinch_-_4._Varied_Thrush_-_5._Common_Water_Thrush.jpg"
+  },
+  "birds/icterus-galbula.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:12_Baltimore_Oriole.jpg"
+  },
+  "birds/icterus-spurius-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America._(Livraison)_9,_Plate_42,_Orchard_Oriole,_Male_1_%26_2._adult,_3_%26_4._second_year,_5._Female_;_Plant_vulgo_honey_locust_-_estampe_-_Drawn_from_Nature_and_Published_by_John_J._Audubon..._-_btv1b53144087j.jpg"
+  },
+  "birds/icterus-spurius-3.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Orchard_Oriole,_or_Hang-nest._1._Male_adult._2._Young_Male._3._Female_%26_nest._(Honey_Locust.)_(NYPL_b13559627-108479).tiff"
+  },
+  "birds/icterus-spurius-4.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Orchard_Oriole,_or_Hang-nest._1._Male_adult._2._Young_Male._3._Female_%26_nest._(Honey_Locust.)_(NYPL_b13559627-108479).tiff"
+  },
+  "birds/icterus-spurius.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America._(Livraison)_9,_Plate_42,_Orchard_Oriole,_Male_1_%26_2._adult,_3_%26_4._second_year,_5._Female_;_Plant_vulgo_honey_locust_-_estampe_-_Drawn_from_Nature_and_Published_by_John_J._Audubon..._-_btv1b53144087j.jpg"
   },
   "birds/icthyophaga-vocifer.webp": {
     "source": "levaillant",
@@ -2515,6 +3127,10 @@
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Laniarius_boulboul_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600477.tif"
   },
+  "birds/lanius-borealis.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdsofnewyork02eat/page/n738/mode/1up"
+  },
   "birds/lanius-collurio-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00064.jpg"
@@ -2538,6 +3154,26 @@
   "birds/lanius-excubitor.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIGreatShrike.jpg"
+  },
+  "birds/lanius-ludovicianus-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr04audu/page/n193/mode/1up"
+  },
+  "birds/lanius-ludovicianus-3.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
+  },
+  "birds/lanius-ludovicianus-4.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdsofnewyork02eat/page/n738/mode/1up"
+  },
+  "birds/lanius-ludovicianus-5.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n322/mode/1up"
+  },
+  "birds/lanius-ludovicianus.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n204/mode/1up"
   },
   "birds/lanius-meridionalis.webp": {
     "source": "gould",
@@ -2579,6 +3215,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVHerring_Gull.jpg"
   },
+  "birds/larus-californicus.webp": {
+    "source": "elliot",
+    "url": "https://archive.org/details/newheretoforeun2elli/page/n100/mode/1up"
+  },
   "birds/larus-canus-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00318.jpg"
@@ -2590,6 +3230,14 @@
   "birds/larus-canus.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/9624"
+  },
+  "birds/larus-delawarensis-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:285._The_Common_American_Gull_(Larus_zonorhyncus)._286._The_Winter_Gull,_var._(Larus_argentatus)_(NYPL_b14505696-113672).tiff"
+  },
+  "birds/larus-delawarensis.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_American_Gull.-_Ring-billed_Gull._1._Adult._2._Young_(NYPL_b13559627-108710).tiff"
   },
   "birds/larus-fuscus-2.webp": {
     "source": "vonwright",
@@ -2639,6 +3287,42 @@
     "source": "dresser",
     "url": "https://archive.org/details/historyofbirdsof18dres/page/n531/mode/1up"
   },
+  "birds/larus-occidentalis.webp": {
+    "source": "elliot",
+    "url": "https://archive.org/details/newheretoforeun2elli/page/n100/mode/1up"
+  },
+  "birds/leiothlypis-celata-2.webp": {
+    "source": "horsfall",
+    "url": "https://archive.org/details/warblersofnortha00chap/page/n116/mode/1up"
+  },
+  "birds/leiothlypis-celata.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni01daws/page/n656/mode/1up"
+  },
+  "birds/leiothlypis-peregrina-2.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer22rich/page/n334/mode/1up"
+  },
+  "birds/leiothlypis-peregrina.webp": {
+    "source": "audubon",
+    "url": "https://media.audubon.org/boa_illustration/plate-154-tennessee-warbler.jpg"
+  },
+  "birds/leiothlypis-ruficapilla-2.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
+  },
+  "birds/leiothlypis-ruficapilla-3.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr02audu/page/n195/mode/1up"
+  },
+  "birds/leiothlypis-ruficapilla-4.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer22rich/page/n334/mode/1up"
+  },
+  "birds/leiothlypis-ruficapilla.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:89_Nashville_Warbler.jpg"
+  },
   "birds/leucogeranus-leucogeranus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVWhite_Crane.jpg"
@@ -2650,6 +3334,14 @@
   "birds/leuconotopicus-villosus.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(18241494868).jpg"
+  },
+  "birds/leucophaeus-atricilla.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._443)_(8594210331).jpg"
+  },
+  "birds/leucosarcia-melanoleuca.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13644"
   },
   "birds/limosa-lapponica-2.webp": {
     "source": "vonwright",
@@ -2803,9 +3495,29 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVBlack_Grouse.jpg"
   },
+  "birds/macropygia-phasianella.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48401230"
+  },
   "birds/malurus-cyaneus.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285751"
+  },
+  "birds/malurus-elegans.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14652"
+  },
+  "birds/malurus-lamberti.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14644"
+  },
+  "birds/malurus-splendens.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14656"
+  },
+  "birds/manorina-flavigula.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n327/mode/1up"
   },
   "birds/manorina-melanocephala.webp": {
     "source": "gould",
@@ -2814,6 +3526,10 @@
   "birds/manorina-melanophrys.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14010"
+  },
+  "birds/mareca-americana.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n343/mode/1up"
   },
   "birds/mareca-penelope-2.webp": {
     "source": "vonwright",
@@ -2870,6 +3586,22 @@
   "birds/melanerpes-erythrocephalus.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/red-headed-woodpecker"
+  },
+  "birds/melanerpes-formicivorus-2.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n740/mode/1up"
+  },
+  "birds/melanerpes-formicivorus.webp": {
+    "source": "malherbe",
+    "url": "https://archive.org/details/Monographiedespt418Malh/page/n88/mode/1up"
+  },
+  "birds/melanerpes-uropygialis-2.webp": {
+    "source": "prr",
+    "url": "https://archive.org/details/reportsofexplora10unit/page/n646/mode/1up"
+  },
+  "birds/melanerpes-uropygialis.webp": {
+    "source": "prr",
+    "url": "https://archive.org/details/reportsofexplora10unit/page/n646/mode/1up"
   },
   "birds/melanitta-fusca-2.webp": {
     "source": "vonwright",
@@ -2931,9 +3663,53 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/wild-turkey"
   },
+  "birds/meliphaga-lewinii-2.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n139/mode/1up"
+  },
+  "birds/meliphaga-lewinii.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n139/mode/1up"
+  },
+  "birds/melithreptus-chloropsis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14038"
+  },
+  "birds/melospiza-georgiana-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore151913nati/page/n265/mode/1up"
+  },
+  "birds/melospiza-georgiana-3.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
+  },
+  "birds/melospiza-georgiana.webp": {
+    "source": "audubon",
+    "url": "https://www.audubon.org/art/birds-of-america/swamp-sparrow"
+  },
+  "birds/melospiza-lincolnii-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore151913nati/page/n265/mode/1up"
+  },
+  "birds/melospiza-lincolnii.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:193_Lincoln_Finch.jpg"
+  },
   "birds/melospiza-melodia.webp": {
     "source": "hines",
     "url": "https://commons.wikimedia.org/wiki/File:Melospiza_melodiaFJ03P03CA.JPG"
+  },
+  "birds/melozone-crissalis-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/cu31924090257605/page/n42/mode/1up"
+  },
+  "birds/melozone-crissalis.webp": {
+    "source": "elliot",
+    "url": "https://archive.org/details/newheretoforeun1elli/page/n96/mode/1up"
+  },
+  "birds/menura-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14684"
   },
   "birds/mergellus-albellus-2.webp": {
     "source": "vonwright",
@@ -2994,6 +3770,10 @@
   "birds/mimus-polyglottos.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18425305152).jpg"
+  },
+  "birds/mniotilta-varia.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr02audu/page/n199/mode/1up"
   },
   "birds/molothrus-ater.webp": {
     "source": "fuertes",
@@ -3118,6 +3898,14 @@
   "birds/myzomela-sanguinolenta.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14078"
+  },
+  "birds/nannopterum-auritum-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n570/mode/1up"
+  },
+  "birds/nannopterum-auritum.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n561/mode/1up"
   },
   "birds/neophron-percnopterus.webp": {
     "source": "gould",
@@ -3255,6 +4043,18 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsIEuropeIScops_Eared_Owl.jpg"
   },
+  "birds/oxyura-jamaicensis.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/510d47d9-76d6-a3d9-e040-e00a18064a99"
+  },
+  "birds/pachycephala-pectoralis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14918"
+  },
+  "birds/pachycephala-rufiventris.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14906"
+  },
   "birds/pagophila-eburnea.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00315.jpg"
@@ -3274,6 +4074,30 @@
   "birds/pardalotus-punctatus.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav2Goul/page/n147/mode/1up"
+  },
+  "birds/pardalotus-striatus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15022"
+  },
+  "birds/parkesia-motacilla.webp": {
+    "source": "audubon",
+    "url": "https://media.audubon.org/boa_illustration/plate-19-louisiana-water-thrush.jpg"
+  },
+  "birds/parkesia-noveboracensis-2.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n342/mode/1up"
+  },
+  "birds/parkesia-noveboracensis-3.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n336/mode/1up"
+  },
+  "birds/parkesia-noveboracensis-4.webp": {
+    "source": "sagra",
+    "url": "https://archive.org/details/histoirephysiqu3sagr/page/n36/mode/1up"
+  },
+  "birds/parkesia-noveboracensis.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:433_I._Bullock%27s_Oriole_-_2._Baltimore_Oriole_-_3._Mexican_Goldfinch_-_4._Varied_Thrush_-_5._Common_Water_Thrush.jpg"
   },
   "birds/parus-cinereus.webp": {
     "source": "gould",
@@ -3331,9 +4155,17 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00070.jpg"
   },
+  "birds/passerculus-sandwichensis-2.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
+  },
   "birds/passerculus-sandwichensis.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18241602688).jpg"
+  },
+  "birds/passerella-iliaca-2.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
   },
   "birds/passerella-iliaca.webp": {
     "source": "audubon",
@@ -3363,9 +4195,25 @@
     "source": "barbiers",
     "url": "https://commons.wikimedia.org/wiki/File:Blauwe_pauw,_RP-T-1905-249.jpg"
   },
+  "birds/pelecanus-conspicillatus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/IT-F10098-TO01379364_Images/page/n305/mode/1up"
+  },
   "birds/pelecanus-crispus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14564052228).jpg"
+  },
+  "birds/pelecanus-erythrorhynchos.webp": {
+    "source": "smit",
+    "url": "https://archive.org/details/proceedingsofgen83zool/page/n587/mode/1up"
+  },
+  "birds/pelecanus-occidentalis-2.webp": {
+    "source": "vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Pelecanus_fuscus_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18000179.tif"
+  },
+  "birds/pelecanus-occidentalis.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:251_Brown_Pelican.jpg"
   },
   "birds/pellorneum-rostratum.webp": {
     "source": "keulemans",
@@ -3391,6 +4239,14 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00087.jpg"
   },
+  "birds/perisoreus-canadensis-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr04audu"
+  },
+  "birds/perisoreus-canadensis.webp": {
+    "source": "keulemans",
+    "url": "https://archive.org/details/catalogueofbirds03brit"
+  },
   "birds/perisoreus-infaustus-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00007.jpg"
@@ -3407,9 +4263,21 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIHoney_Buzzard.jpg"
   },
+  "birds/petrochelidon-nigricans.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15118"
+  },
+  "birds/petrochelidon-pyrrhonota-2.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1917)_(14755722715).jpg"
+  },
   "birds/petrochelidon-pyrrhonota.webp": {
     "source": "sharpe",
     "url": "https://commons.wikimedia.org/wiki/File:Petrochelidon_pyrrhonota_1894.jpg"
+  },
+  "birds/petrochelidon-spilodera.webp": {
+    "source": "wolf",
+    "url": "https://commons.wikimedia.org/wiki/File:Petrochelidon_spilodera_1868.jpg"
   },
   "birds/petroica-rosea.webp": {
     "source": "gould",
@@ -3451,6 +4319,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVRed-necked_Phalarope.jpg"
   },
+  "birds/phaps-chalcoptera.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48401186"
+  },
   "birds/phasianus-colchicus-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00095.jpg"
@@ -3487,9 +4359,25 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14090"
   },
+  "birds/philemon-corniculatus-2.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14098"
+  },
+  "birds/philemon-corniculatus.webp": {
+    "source": "sydneybirdpainter",
+    "url": "https://commons.wikimedia.org/wiki/File:SLNSW_823106_f55_Noisy_Friarbird_Philemon_corniculatus.jpg"
+  },
   "birds/phoenicopterus-roseus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Flamingo.jpg"
+  },
+  "birds/phoenicopterus-ruber.webp": {
+    "source": "nuttall",
+    "url": "https://archive.org/details/popularhandbook00nutt/page/n744/mode/1up"
+  },
+  "birds/phoeniculus-purpureus.webp": {
+    "source": "reichenbach",
+    "url": "https://commons.wikimedia.org/wiki/File:Irrisor_erythrorhynchos_-_1820-1860_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16100031.tif"
   },
   "birds/phoenicurus-auroreus-2.webp": {
     "source": "arnoul",
@@ -3510,6 +4398,14 @@
   "birds/phoenicurus-phoenicurus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRedstart.jpg"
+  },
+  "birds/phylidonyris-novaehollandiae-2.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n107/mode/1up"
+  },
+  "birds/phylidonyris-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n103/mode/1up"
   },
   "birds/phylloscopus-bonelli.webp": {
     "source": "bree",
@@ -3783,6 +4679,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVEared_Grebe.jpg"
   },
+  "birds/podilymbus-podiceps.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr07audu/page/n460/mode/1up"
+  },
   "birds/poecile-atricapillus-2.webp": {
     "source": "hines",
     "url": "https://commons.wikimedia.org/wiki/File:Poecile_atricapillaFJ03P05CA.JPG"
@@ -3851,13 +4751,29 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14563982960).jpg"
   },
+  "birds/poodytes-gramineus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14596"
+  },
   "birds/pooecetes-gramineus.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(17806778914).jpg"
   },
+  "birds/porphyrio-melanotus.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48400862"
+  },
   "birds/porphyrio-porphyrio.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVHyacinthine_Porphyrio.jpg"
+  },
+  "birds/porzana-carolina-2.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/510d47d9-76c4-a3d9-e040-e00a18064a99"
+  },
+  "birds/porzana-carolina.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr05audu/page/n201/mode/1up"
   },
   "birds/porzana-porzana-2.webp": {
     "source": "vonwright",
@@ -3878,6 +4794,30 @@
   "birds/prinia-inornata.webp": {
     "source": "keulemans",
     "url": "https://www.biodiversitylibrary.org/page/47162033"
+  },
+  "birds/progne-subis-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:22_Purple_Martin.jpg"
+  },
+  "birds/progne-subis-3.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:22_Purple_Martin.jpg"
+  },
+  "birds/progne-subis-4.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:22_Purple_Martin.jpg"
+  },
+  "birds/progne-subis.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1917)_(14569280937).jpg"
+  },
+  "birds/protonotaria-citrea-2.webp": {
+    "source": "horsfall",
+    "url": "https://commons.wikimedia.org/wiki/File:The_warblers_of_North_America_(6308736533).jpg"
+  },
+  "birds/protonotaria-citrea.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._106)_(8568627119).jpg"
   },
   "birds/prunella-collaris.webp": {
     "source": "gould",
@@ -3903,9 +4843,17 @@
     "source": "ridgway",
     "url": "https://archive.org/details/cu31924084820350/page/n187/mode/1up"
   },
+  "birds/psaltriparus-minimus-4.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n234/mode/1up"
+  },
   "birds/psaltriparus-minimus.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/chesnut-backed-titmouse-black-capt-titmouse-and-chesnut-crowned-titmouse"
+  },
+  "birds/psephotus-haematonotus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav5Goul/page/n151/mode/1up"
   },
   "birds/psiloscops-flammeolus.webp": {
     "source": "sclater",
@@ -3914,6 +4862,10 @@
   "birds/psittacula-krameri.webp": {
     "source": "keulemans",
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Keulemans_Onze_vogels_3_09.jpg"
+  },
+  "birds/psophodes-olivaceus.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48285739"
   },
   "birds/pternistis-swainsonii.webp": {
     "source": "finchdavies",
@@ -3935,6 +4887,10 @@
     "source": "cassin",
     "url": "https://wellcomecollection.org/works/p4az8g6p"
   },
+  "birds/ptilotula-penicillata.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n183/mode/1up"
+  },
   "birds/ptyonoprogne-rupestris.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRock_Martin.jpg"
@@ -3942,6 +4898,10 @@
   "birds/puffinus-puffinus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVManks_Shearwater.jpg"
+  },
+  "birds/purpureicephalus-spurius.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13768"
   },
   "birds/pycnonotus-aurigaster-2.webp": {
     "source": "arnoul",
@@ -4011,6 +4971,14 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIBullfinch.jpg"
   },
+  "birds/quiscalus-major-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._220)_(8577626130).jpg"
+  },
+  "birds/quiscalus-major.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._220)_(8577626130).jpg"
+  },
   "birds/quiscalus-quiscula.webp": {
     "source": "vieillot",
     "url": "https://commons.wikimedia.org/wiki/File:Quiscalus_purpureus_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800301.tif"
@@ -4022,6 +4990,14 @@
   "birds/rallus-aquaticus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVWater_Rail.jpg"
+  },
+  "birds/rallus-limicola.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/510d47d9-76c4-a3d9-e040-e00a18064a99"
+  },
+  "birds/recurvirostra-americana.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._353)_(8592710314).jpg"
   },
   "birds/recurvirostra-avosetta-2.webp": {
     "source": "vonwright",
@@ -4043,6 +5019,10 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00088.jpg"
   },
+  "birds/regulus-satrapa-2.webp": {
+    "source": "bonaparte",
+    "url": "https://commons.wikimedia.org/wiki/File:Alexander_Lawson_after_Titian_Ramsay_Peale,_Swallow-tailed_Flycatcher,_Arkansas_Flycatcher,_Say%27s_Flycatcher,_and_Female_Golden-crested_Wren,_NGA_73718.jpg"
+  },
   "birds/regulus-satrapa.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_-_from_drawings_made_in_the_United_States_and_their_territories_(1840)_(14750095595).jpg"
@@ -4051,9 +5031,17 @@
     "source": "dresser",
     "url": "https://archive.org/details/historyofbirdsof13dres/page/n215/mode/1up"
   },
+  "birds/rhipidura-albiscapa.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n339/mode/1up"
+  },
   "birds/rhipidura-leucophrys.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14830"
+  },
+  "birds/rhipidura-rufifrons.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14838"
   },
   "birds/riparia-riparia-2.webp": {
     "source": "vonwright",
@@ -4062,6 +5050,10 @@
   "birds/riparia-riparia-3.webp": {
     "source": "vonwright",
     "url": "https://www.rawpixel.com/image/8864541/sand-martin-1828-magnus-von-wright"
+  },
+  "birds/riparia-riparia-4.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1917)_(14755722715).jpg"
   },
   "birds/riparia-riparia.webp": {
     "source": "gould",
@@ -4078,6 +5070,10 @@
   "birds/rissa-tridactyla.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVKittiwake_Gull.jpg"
+  },
+  "birds/rostratula-benghalensis.webp": {
+    "source": "finchdavies",
+    "url": "https://commons.wikimedia.org/wiki/File:RostratulaCapensisDavies.jpg"
   },
   "birds/saxicola-rubetra-2.webp": {
     "source": "vonwright",
@@ -4103,6 +5099,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIStonechat.jpg"
   },
+  "birds/sayornis-nigricans-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:434_I._Little_Tyrant_Fly-catcher_-_2._Small-headed_Fly-catcher_-_3._Blue_Mountain_Warbler_-_4._Bartran%27s_Vireo_-_5._Short-legged_Pewee_-_6._Rocky_Mountain_Fly-catcher.jpg"
+  },
   "birds/sayornis-nigricans.webp": {
     "source": "swainson",
     "url": "https://commons.wikimedia.org/wiki/File:A_selection_of_the_birds_of_Brazil_and_Mexico_(Plate_69)_(5977794422).jpg"
@@ -4111,9 +5111,21 @@
     "source": "fuertes",
     "url": "https://www.fws.gov/media/eastern-phoebe"
   },
+  "birds/sayornis-saya-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:359_I._Arkansaw_Flycatcher_-_2._Swallow-Tailed_Flycatcher_-_3._Says_Flycatcher.jpg"
+  },
+  "birds/sayornis-saya-3.webp": {
+    "source": "bonaparte",
+    "url": "https://commons.wikimedia.org/wiki/File:Alexander_Lawson_after_Titian_Ramsay_Peale,_Swallow-tailed_Flycatcher,_Arkansas_Flycatcher,_Say%27s_Flycatcher,_and_Female_Golden-crested_Wren,_NGA_73718.jpg"
+  },
   "birds/sayornis-saya.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Arkansaw_Flycatcher,_Swallow-tailed_Flycatcher_and_Says_Flycatcher,_1837,_NGA_32500.jpg"
+  },
+  "birds/scolopax-minor.webp": {
+    "source": "vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Philohela_minor_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ17400333.tif"
   },
   "birds/scolopax-rusticola-2.webp": {
     "source": "vonwright",
@@ -4131,6 +5143,14 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_by_Elizabeth_Gould_for_Birds_of_Australia,_digitally_enhanced_from_rawpixel%27s_own_facsimile_book327.jpg"
   },
+  "birds/seiurus-aurocapilla-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:102._The_Oven-bird_(Seiurus_aurocapillus)._103._The_Myrtle-bird_(Sylvicola_coronata)_(NYPL_b14505696-113588).tiff"
+  },
+  "birds/seiurus-aurocapilla.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
   "birds/selasphorus-platycercus-2.webp": {
     "source": "swainson",
     "url": "https://commons.wikimedia.org/wiki/File:Selasphorus_platycercus_1841.jpg"
@@ -4143,9 +5163,37 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:379_Ruff-necked_Humming-bird.jpg"
   },
+  "birds/selasphorus-sasin-2.webp": {
+    "source": "lesson",
+    "url": "https://archive.org/details/histoirenaturell00le/page/n214/mode/1up"
+  },
+  "birds/selasphorus-sasin.webp": {
+    "source": "lesson",
+    "url": "https://archive.org/details/Histoirenaturel00Less/page/n410/mode/1up"
+  },
+  "birds/sericornis-frontalis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14544"
+  },
   "birds/serinus-serinus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIISerin_Finch.jpg"
+  },
+  "birds/setophaga-americana.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:15_Blue_Yellow-backed_Warbler.jpg"
+  },
+  "birds/setophaga-caerulescens.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:155_Black-throated_Blue_Warbler.jpg"
+  },
+  "birds/setophaga-castanea.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
+  "birds/setophaga-cerulea.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
   },
   "birds/setophaga-citrina-2.webp": {
     "source": "audubon",
@@ -4155,21 +5203,37 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/hooded-warbler"
   },
+  "birds/setophaga-citrina-4.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
+  },
   "birds/setophaga-citrina.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/hooded-warbler"
   },
   "birds/setophaga-coronata-2.webp": {
-    "source": "audubon",
-    "url": "https://www.audubon.org/art/birds-of-america/yellow-crown-warbler"
-  },
-  "birds/setophaga-coronata-3.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:The_warblers_of_North_America_(6308738451).jpg"
+  },
+  "birds/setophaga-coronata-3.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:102._The_Oven-bird_(Seiurus_aurocapillus)._103._The_Myrtle-bird_(Sylvicola_coronata)_(NYPL_b14505696-113588).tiff"
   },
   "birds/setophaga-coronata.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/yellow-crown-warbler"
+  },
+  "birds/setophaga-dominica-2.webp": {
+    "source": "gosse",
+    "url": "https://archive.org/details/Illustrationsbi00Goss/page/n46/mode/1up"
+  },
+  "birds/setophaga-dominica.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:85_Yellow_Throated_Warbler.jpg"
+  },
+  "birds/setophaga-fusca.webp": {
+    "source": "horsfall",
+    "url": "https://commons.wikimedia.org/wiki/File:The_warblers_of_North_America_(6308736533).jpg"
   },
   "birds/setophaga-magnolia.webp": {
     "source": "fuertes",
@@ -4178,6 +5242,22 @@
   "birds/setophaga-palmarum.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:The_warblers_of_North_America_(6309260554).jpg"
+  },
+  "birds/setophaga-pensylvanica-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:59_Chestnut-sided_Warbler.jpg"
+  },
+  "birds/setophaga-pensylvanica-3.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:134._The_Chestnut-sided_Warbler_(Sylvicola_icterocephala)._135._The_Hemlock_Warbler_(Sylvicola_parus)._136._The_Pine_Finch_(Carduelis_pinus)_(NYPL_b14505696-113601).tiff"
+  },
+  "birds/setophaga-pensylvanica-4.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
+  "birds/setophaga-pensylvanica.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:59_Chestnut-sided_Warbler.jpg"
   },
   "birds/setophaga-petechia.webp": {
     "source": "audubon",
@@ -4191,6 +5271,30 @@
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(17808820723).jpg"
   },
+  "birds/setophaga-striata-2.webp": {
+    "source": "wilson",
+    "url": "https://commons.wikimedia.org/wiki/File:Alexander_Lawson_after_Alexander_Wilson,_Red-winged_Starling,_Female_Red-winged_Starling,_Black-poll_Warbler,_and_Lesser_Red-poll,_published_1808-1814,_NGA_73626.jpg"
+  },
+  "birds/setophaga-striata-3.webp": {
+    "source": "audubon",
+    "url": "https://digitalcollections.nypl.org/items/510d47d9-726d-a3d9-e040-e00a18064a99"
+  },
+  "birds/setophaga-striata.webp": {
+    "source": "dekay",
+    "url": "https://digitalcollections.nypl.org/items/510d47d9-7699-a3d9-e040-e00a18064a99"
+  },
+  "birds/setophaga-tigrina.webp": {
+    "source": "audubon",
+    "url": "https://media.audubon.org/boa_illustration/plate-414-golden-winged-warbler.jpg"
+  },
+  "birds/setophaga-townsendi-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:393_I._Townsend%27s_Warbler_-_2._Arctic_Blue-bird_-_3._Western_Blue-bird.jpg"
+  },
+  "birds/setophaga-townsendi.webp": {
+    "source": "fuertes",
+    "url": "https://www.biodiversitylibrary.org/page/9165834"
+  },
   "birds/setophaga-virens.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:399_I._Black-throated_green_Warbler_-_2._Blackburnian_-_3._Mourning_Warbler_(cropped).jpg#/media/File:399_I._Black-throated_green_Warbler_-_2._Blackburnian_-_3._Mourning_Warbler_(cropped).jpg"
@@ -4199,13 +5303,45 @@
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-393-townsends-warbler.jpg"
   },
+  "birds/sialia-currucoides-3.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:393_I._Townsend%27s_Warbler_-_2._Arctic_Blue-bird_-_3._Western_Blue-bird.jpg"
+  },
+  "birds/sialia-currucoides-4.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:393_I._Townsend%27s_Warbler_-_2._Arctic_Blue-bird_-_3._Western_Blue-bird.jpg"
+  },
   "birds/sialia-currucoides.webp": {
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-393-townsends-warbler.jpg"
   },
+  "birds/sialia-mexicana-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:393_I._Townsend%27s_Warbler_-_2._Arctic_Blue-bird_-_3._Western_Blue-bird.jpg"
+  },
+  "birds/sialia-mexicana-3.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:393_I._Townsend%27s_Warbler_-_2._Arctic_Blue-bird_-_3._Western_Blue-bird.jpg"
+  },
+  "birds/sialia-mexicana-4.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n390/mode/1up"
+  },
+  "birds/sialia-mexicana-5.webp": {
+    "source": "holmes",
+    "url": "https://commons.wikimedia.org/wiki/File:Birds_of_the_West,_an_account_of_the_lives_and_the_labors_of_our_feathered_friends_(1907)_(20385152745).jpg"
+  },
+  "birds/sialia-mexicana.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr02audu/page/n312/mode/1up"
+  },
   "birds/sialia-sialis-2.webp": {
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-113-blue-bird.jpg"
+  },
+  "birds/sialia-sialis-3.webp": {
+    "source": "holmes",
+    "url": "https://commons.wikimedia.org/wiki/File:Birds_of_the_West,_an_account_of_the_lives_and_the_labors_of_our_feathered_friends_(1907)_(20385152745).jpg"
   },
   "birds/sialia-sialis.webp": {
     "source": "audubon",
@@ -4242,6 +5378,10 @@
   "birds/sitta-pygmaea.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:415_I._Brown_Creeper_-_2._Californian_Nuthatch.jpg"
+  },
+  "birds/smicrornis-brevirostris.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n419/mode/1up"
   },
   "birds/somateria-mollissima-2.webp": {
     "source": "vonwright",
@@ -4283,6 +5423,14 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00158.jpg"
   },
+  "birds/spatula-discors-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n379/mode/1up"
+  },
+  "birds/spatula-discors.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:313_Blue-Winged_Teal.jpg"
+  },
   "birds/spatula-querquedula-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00027.jpg"
@@ -4294,6 +5442,10 @@
   "birds/sphecotheres-vieilloti.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14270"
+  },
+  "birds/sphyrapicus-thyroideus.webp": {
+    "source": "prr",
+    "url": "https://archive.org/details/reportsofexplora61857unit/page/n536/mode/1up"
   },
   "birds/sphyrapicus-varius-2.webp": {
     "source": "audubon",
@@ -4314,6 +5466,10 @@
   "birds/spinus-pinus.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/pine-finch"
+  },
+  "birds/spinus-psaltria-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:433_I._Bullock%27s_Oriole_-_2._Baltimore_Oriole_-_3._Mexican_Goldfinch_-_4._Varied_Thrush_-_5._Common_Water_Thrush.jpg"
   },
   "birds/spinus-psaltria.webp": {
     "source": "audubon",
@@ -4347,6 +5503,10 @@
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18241716050).jpg"
   },
+  "birds/spizella-pusilla.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdsofnewyork02eat/page/n710/mode/1up"
+  },
   "birds/spizelloides-arborea-2.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:188_Tree_Sparrow.jpg"
@@ -4358,6 +5518,18 @@
   "birds/spodiopsar-cineraceus.webp": {
     "source": "siebold",
     "url": "https://commons.wikimedia.org/wiki/File:Sturnus_cineraceus_-_1833-1850_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800089.tif"
+  },
+  "birds/stelgidopteryx-serripennis-2.webp": {
+    "source": "sharpe",
+    "url": "https://archive.org/details/monographofhirun02sha/page/n256/mode/1up"
+  },
+  "birds/stelgidopteryx-serripennis-3.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1917)_(14755722715).jpg"
+  },
+  "birds/stelgidopteryx-serripennis.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Rough-winged_Swallow_(NYPL_b13559627-108308).tiff"
   },
   "birds/stercorarius-longicaudus.webp": {
     "source": "vonwright",
@@ -4399,6 +5571,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRoseate_Tern.jpg"
   },
+  "birds/sterna-forsteri.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr07audu/page/n137/mode/1up"
+  },
   "birds/sterna-hirundo-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00058.jpg"
@@ -4426,6 +5602,10 @@
   "birds/strepera-graculina.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_by_Elizabeth_Gould_for_Birds_of_Australia,_digitally_enhanced_from_rawpixel%27s_own_facsimile_book78.jpg"
+  },
+  "birds/strepera-versicolor.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsaustralia2goul/page/n111"
   },
   "birds/streptopelia-decaocto.webp": {
     "source": "keulemans",
@@ -4466,6 +5646,10 @@
   "birds/strix-varia.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIBarred_Owl.jpg"
+  },
+  "birds/sturnella-magna.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Carol_the_Meadow_Lark.jpg"
   },
   "birds/sturnella-neglecta-2.webp": {
     "source": "audubon",
@@ -4527,9 +5711,29 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00208.jpg"
   },
+  "birds/symposiachrus-trivirgatus-2.webp": {
+    "source": "gould",
+    "url": "https://commons.wikimedia.org/wiki/File:Piezorhynchus_medius_-_The_Birds_of_New_Guinea.jpg"
+  },
+  "birds/symposiachrus-trivirgatus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14790"
+  },
+  "birds/tachybaptus-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav7Goul/page/n331/mode/1up"
+  },
   "birds/tachybaptus-ruficollis.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLittle_Grebe.jpg"
+  },
+  "birds/tachycineta-bicolor.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:98_White-bellied_Swallow.jpg"
+  },
+  "birds/tachycineta-thalassina-2.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1917)_(14755722715).jpg"
   },
   "birds/tachycineta-thalassina.webp": {
     "source": "audubon",
@@ -4538,6 +5742,10 @@
   "birds/tachymarptis-melba.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIWhite-bellied_Swift.jpg"
+  },
+  "birds/tachyspiza-cirrocephala.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15260"
   },
   "birds/tachyspiza-fasciata.webp": {
     "source": "gould",
@@ -4611,6 +5819,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Bustard.jpg"
   },
+  "birds/thalasseus-maximus.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr07audu/page/n100/mode/1up"
+  },
   "birds/thalasseus-sandvicensis-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00180.jpg"
@@ -4647,6 +5859,10 @@
     "source": "fuertes",
     "url": "https://archive.org/details/annualreport6631912newy/page/n790/mode/1up"
   },
+  "birds/thryothorus-ludovicianus-3.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
   "birds/thryothorus-ludovicianus.webp": {
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-78-great-carolina-wren.jpg"
@@ -4671,9 +5887,21 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15090"
   },
+  "birds/toxostoma-curvirostre-2.webp": {
+    "source": "emory",
+    "url": "https://archive.org/details/mobot31753002023650/page/n136/mode/1up"
+  },
+  "birds/toxostoma-curvirostre.webp": {
+    "source": "temminck",
+    "url": "https://archive.org/details/Nouveaurecueild4Temm/page/n251/mode/1up"
+  },
   "birds/toxostoma-rufum-2.webp": {
     "source": "fuertes",
     "url": "https://www.flickr.com/photos/internetarchivebookimages/18425305152/"
+  },
+  "birds/toxostoma-rufum-3.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
   },
   "birds/toxostoma-rufum.webp": {
     "source": "audubon",
@@ -4707,9 +5935,21 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVSpotted_Redshank.jpg"
   },
+  "birds/tringa-flavipes-2.webp": {
+    "source": "lilford",
+    "url": "https://archive.org/details/colouredfigureso05lilf/page/n230/mode/1up"
+  },
+  "birds/tringa-flavipes.webp": {
+    "source": "dresser",
+    "url": "https://archive.org/details/historyofbirdsof19dres/page/n573/mode/1up"
+  },
   "birds/tringa-glareola.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00086.jpg"
+  },
+  "birds/tringa-melanoleuca.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr05audu/page/n454/mode/1up"
   },
   "birds/tringa-nebularia-2.webp": {
     "source": "vonwright",
@@ -4735,6 +5975,18 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVGreen_Sandpiper_Wood_Sandpiper.jpg"
   },
+  "birds/tringa-semipalmata-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:219._The_Willet_(Totanus_semipalmatus)._220._The_American_Snipe_(Scolopax_wilsoni)_(NYPL_b14505696-113640).tiff"
+  },
+  "birds/tringa-semipalmata.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n551/mode/1up"
+  },
+  "birds/tringa-solitaria.webp": {
+    "source": "audubon",
+    "url": "https://media.audubon.org/boa_illustration/plate-289-solitary-sandpiper.jpg"
+  },
   "birds/tringa-stagnatilis.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVMarshSandpiper.jpg"
@@ -4750,6 +6002,10 @@
   "birds/troglodytes-aedon.webp": {
     "source": "swainson",
     "url": "https://commons.wikimedia.org/wiki/File:Troglodytes_aedon_musculus_1841.jpg"
+  },
+  "birds/troglodytes-hiemalis.webp": {
+    "source": "audubon",
+    "url": "https://www.audubonart.com/product/audubon-2nd-ed-octavo-pl-121-winter-wren/"
   },
   "birds/troglodytes-pacificus.webp": {
     "source": "keulemans",
@@ -4851,9 +6107,49 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVAndalusian_Turnix.jpg"
   },
+  "birds/turtur-chalcospilos.webp": {
+    "source": "gronvold",
+    "url": "https://commons.wikimedia.org/wiki/File:ChalcopeliaGronvold.jpg"
+  },
+  "birds/tympanuchus-cupido.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
+  },
+  "birds/tyrannus-forficatus-2.webp": {
+    "source": "bonaparte",
+    "url": "https://commons.wikimedia.org/wiki/File:Alexander_Lawson_after_Titian_Ramsay_Peale,_Swallow-tailed_Flycatcher,_Arkansas_Flycatcher,_Say%27s_Flycatcher,_and_Female_Golden-crested_Wren,_NGA_73718.jpg"
+  },
+  "birds/tyrannus-forficatus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:359_I._Arkansaw_Flycatcher_-_2._Swallow-Tailed_Flycatcher_-_3._Says_Flycatcher.jpg"
+  },
   "birds/tyrannus-tyrannus.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(18431073241).jpg"
+  },
+  "birds/tyrannus-verticalis-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:359_I._Arkansaw_Flycatcher_-_2._Swallow-Tailed_Flycatcher_-_3._Says_Flycatcher.jpg"
+  },
+  "birds/tyrannus-verticalis-3.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr01audu/page/n311/mode/1up"
+  },
+  "birds/tyrannus-verticalis-4.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/foodofourmoreimp44beal/page/n32/mode/1up"
+  },
+  "birds/tyrannus-verticalis-5.webp": {
+    "source": "bonaparte",
+    "url": "https://commons.wikimedia.org/wiki/File:Alexander_Lawson_after_Titian_Ramsay_Peale,_Swallow-tailed_Flycatcher,_Arkansas_Flycatcher,_Say%27s_Flycatcher,_and_Female_Golden-crested_Wren,_NGA_73718.jpg"
+  },
+  "birds/tyrannus-verticalis.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:359_I._Arkansaw_Flycatcher_-_2._Swallow-Tailed_Flycatcher_-_3._Says_Flycatcher.jpg"
+  },
+  "birds/tyrannus-vociferans.webp": {
+    "source": "emory",
+    "url": "https://archive.org/details/mobot31753002023650/page/n133/mode/1up"
   },
   "birds/tyto-alba-2.webp": {
     "source": "vonwright",
@@ -4911,17 +6207,57 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLapwing.jpg"
   },
+  "birds/vermivora-cyanoptera.webp": {
+    "source": "audubon",
+    "url": "https://media.audubon.org/boa_illustration/plate-20-blue-winged-yellow-warbler.jpg"
+  },
   "birds/vidua-macroura.webp": {
     "source": "gordon",
     "url": "https://commons.wikimedia.org/wiki/File:Vidua_macroura_(Dominikanerwida)_en_sprinkhaan,_RP-T-1914-17-282.jpg"
+  },
+  "birds/vireo-cassinii.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n334/mode/1up"
+  },
+  "birds/vireo-flavifrons.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:119_Yellow-throated_Vireo.jpg"
+  },
+  "birds/vireo-gilvus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:118_Warbling_Flycatcher.jpg"
   },
   "birds/vireo-griseus.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/white-eyed-flycatcher-or-vireo"
   },
+  "birds/vireo-huttoni.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n334/mode/1up"
+  },
+  "birds/vireo-olivaceus-2.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v2"
+  },
+  "birds/vireo-olivaceus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:150_Red-eyed_Vireo.jpg"
+  },
+  "birds/vireo-philadelphicus.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n334/mode/1up"
+  },
   "birds/vireo-solitarius.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/vireo-solitarius"
+  },
+  "birds/xanthocephalus-xanthocephalus-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:388_I._Nuttall%27s_Starling_-_2._Yellow-headed_Troopial_-_3._Bullock%27s_Oriole.jpg"
+  },
+  "birds/xanthocephalus-xanthocephalus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:388_I._Nuttall%27s_Starling_-_2._Yellow-headed_Troopial_-_3._Bullock%27s_Oriole.jpg"
   },
   "birds/xema-sabini.webp": {
     "source": "gould",
@@ -4947,9 +6283,17 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVBaillons_Crake.jpg"
   },
+  "birds/zenaida-asiatica.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr07audu/page/n515/mode/1up"
+  },
   "birds/zenaida-macroura.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:Zenaida_macrouraAWP17AA.jpg"
+  },
+  "birds/zonotrichia-albicollis-2.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
   },
   "birds/zonotrichia-albicollis.webp": {
     "source": "audubon",
@@ -4966,6 +6310,10 @@
   "birds/zoothera-aurea.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIWhitesThrush.jpg"
+  },
+  "birds/zosterops-lateralis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14006"
   },
   "birds/zosterops-simplex.webp": {
     "source": "gould",

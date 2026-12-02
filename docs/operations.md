@@ -1,6 +1,6 @@
 # Operations
 
-Running the frame day to day: the buttons, updates, ports, the BirdNET-Go address, BirdWeather station or camera log, sign-in and Wi-Fi.
+Running the frame day to day: the buttons, updates, ports, the BirdNET-Go address, BirdWeather station or camera log, and sign-in.
 
 ## Buttons
 
@@ -9,6 +9,7 @@ Four buttons down the back edge of the panel:
 | Button | What it does |
 | --- | --- |
 | A | Next display mode |
+| A, held for 5 seconds | Open or close the [Wi-Fi setup](wifi.md) |
 | B | Show species names on/off |
 | C | Rotate the display 90° clockwise |
 | D | Next artwork style |
@@ -168,10 +169,11 @@ end of `assets/bird_sizes.csv`; any other name is drawn at an average bird's siz
 
 ## Enabling authentication for the admin page
 
-By default anyone who can reach Fugleramme can change its settings. On the
+By default anyone who can reach Fugleramme can change its settings, so turn this on before the frame is reachable from the internet. On the
 Security tab, tick **Require sign-in for the admin page**, set a password and
 **Save**. The page then asks you to sign in. You stay signed in for a week, and
-changing the password signs everyone out. The kiosk is always public.
+changing the password signs everyone out. The kiosk is always public. An
+external panel's buttons then need the password too, see [Screens](screens.md).
 
 If you forget the password, set a new one in [the settings file](troubleshooting.md#locked-out-of-the-admin-page).
 
@@ -187,15 +189,27 @@ too. Tick **The frame is behind a reverse proxy** and the frame counts per
 visitor again. Leave it off if the frame's own port is open to
 the internet as well: anyone reaching it directly can claim any address.
 
-## Changing Wi-Fi in gadget mode (USB-C)
+### Under a path
 
-For moving the frame to a new network, or onto one you can't reach it over yet.
+Fugleramme answers at the root of its address by default. To serve it under a
+path instead, for example `https://example.org/frame/` beside other services on
+the same address, set `FUGLERAMME_BASE_PATH=/frame`. It then answers
+`/frame/...` and, for a proxy that strips the path, plain `/...` too. Your
+sign-in is only sent to `/frame`, not to the other services on that address.
+Using a path that already exists as a route, such as `/admin`, is not supported.
 
-> [!IMPORTANT]
-> Will only be possible if gadget mode has been enabled.
+On a Pi, run `sudo systemctl edit fugleramme-frame`, add these lines, then
+restart Fugleramme with `sudo systemctl restart fugleramme-frame`:
 
-```bash
-ssh <user>@10.12.194.1 # or <user>@<host>.local if you've enabled internet sharing on your computer 
-nmcli device wifi list
-sudo nmcli --ask device wifi connect "<SSID>"
+```ini
+[Service]
+Environment=FUGLERAMME_BASE_PATH=/frame
 ```
+
+In the container, set it as an
+[environment variable](container.md#settings-from-environment-variables).
+
+The setting is kept across updates.
+
+The address must end in a slash: `/frame/`, not `/frame`. If your proxy strips
+the path, set it to redirect `/frame` to `/frame/`.

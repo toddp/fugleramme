@@ -8,7 +8,7 @@ on:
         description: Bump regardless of the commits (auto reads them)
         type: choice
         default: auto
-        options: [auto, patch, minor]
+        options: [auto, patch, minor, major]
 
 permissions:
   contents: write
@@ -24,9 +24,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # history back to the last tag
+          # Commits and tags only: the artwork's full blob history is over a GiB.
+          filter: blob:none
           token: ${{ secrets.GITHUB_TOKEN }}
       # A red commit releases nothing.
       - name: Require a green ci run on this commit
@@ -40,8 +42,21 @@ jobs:
           fi
       - id: before
         run: echo "tag=$(git describe --tags --abbrev=0 || true)" >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync
+      # A major is chosen above, never read off a commit: one `feat!:` title would
+      # cut it on `auto`, and a tag the frames have updated to cannot be taken back.
+      - name: Refuse a major nobody chose
+        if: inputs.force == 'auto'
+        env:
+          BEFORE: ${{ steps.before.outputs.tag }}
+        run: |
+          next=$(uv run --with "python-semantic-release>=10,<11" semantic-release version --print)
+          before=${BEFORE#v}
+          if [ "${next%%.*}" != "${before%%.*}" ]; then
+            echo "The commits ask for v$next. Dispatch with force set to major to cut it." >&2
+            exit 1
+          fi
       # Run through uv, not the official action: that one is a Docker action whose
       # image has no uv, and `build_command = "uv lock"` needs it. `version` commits,
       # tags, pushes and cuts the GitHub release on its own.

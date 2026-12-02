@@ -38,6 +38,11 @@ FONTS: dict[str, tuple[str, str]] = {
 
 DEFAULT_FONT = "gentium"
 
+# Cormorant Garamond cut down to the title of the admin and the Wi-Fi portal
+# (tools/vendor_fonts.py): a few kilobytes, small enough for the portal to carry
+# inline, as it cannot fetch a font.
+TITLE_CUT = "cormorantgaramond/CormorantGaramond-Italic-Title.ttf"
+
 # Fraction of the page's short side, so a name holds its proportion at any resolution.
 LABEL_SIZES: dict[str, tuple[str, float]] = {
     "small": ("Small", 0.024),

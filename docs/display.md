@@ -32,7 +32,9 @@ Heard nothing at all in the lookback window? The page draws a bare perch.
 ### Lookback window (collage only)
 
 How far back the collage looks, from the last 15 minutes to all time. Default is
-**Today (24 hours)**.
+**Last 24 hours**.
+
+**Today (since midnight)** starts over at midnight, in the frame's own time zone.
 
 **All time** never drops a species, so the page only grows.
 
@@ -80,12 +82,12 @@ packed around it. Default is **off**.
 **Show species names** turns the labels on and off, same as **B** on the panel.
 
 Names come from BirdNET-Go or BirdWeather. Pick a **primary language** and optionally a second,
-which stacks underneath in parentheses. Which languages are supported, and how they
+which stacks underneath in parentheses, slightly smaller. Which languages are supported, and how they
 are drawn, is in [Languages](languages.md).
 
 **Typeface** and **size** apply to every label.
 
-**Numbered key** (collage only) gives each bird a number and lists the names to the right in landscape, or below them in portrait, like a poster. (40 birds max, or whatever **Species on the page** is set to)
+**Numbered key** (collage only) gives each bird a number and lists the names to the right in landscape, or below them in portrait, like a poster. (40 birds max, or whatever **Species on the page** is set to.) The menu beside it moves the list to the left in landscape, or above the birds in portrait.
 
 A bird the station has never heard before gets a star (★) after its name for its first 24 hours.
 

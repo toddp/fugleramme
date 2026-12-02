@@ -18,7 +18,7 @@ No. Without one, the frame can use a public BirdWeather station instead - your o
 
 ## Which Raspberry Pi?
 
-A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - people are running a Pi 4 and a Pi Zero 2 W, and render time varies by model. See [Frame only](hardware.md#frame-only-external-or-existing-birdnet-go).
+A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4 and a Pi Zero 2 W are both officially supported, and people are running them. (The Zero takes a little longer to render a collage, about 25 seconds for 20 birds). See [Frame only](hardware.md#frame-only-external-or-existing-birdnet-go).
 
 ## Can I use a smaller or a different Inky?
 
@@ -42,7 +42,7 @@ Not from me - you source the parts yourself, and [Hardware](hardware.md) lists t
 
 ## Will it work where I live?
 
-BirdNET works basically everywhere. The artwork is the limiting factor. Coverage is best across Europe and northern Asia, good in North America, and thinner in the tropics and the southern hemisphere thus far - however, it's quickly growing! Pick your location in [Species coverage](species.md) to see which of your local birds are supported.
+BirdNET works basically everywhere. The artwork is the limiting factor. Coverage is best across Europe, northern Asia and North America, good in Australia and East Asia, and thinner in the tropics and the rest of the southern hemisphere thus far - however, it's quickly growing! Pick your location in [Species coverage](species.md) to see which of your local birds are supported.
 
 If your local regulars never show up, open a [Missing bird](https://github.com/arnegiacomo/fugleramme/issues/new/choose) issue - that is how the list grows. Better still, [cut one yourself](adding-artwork.md) and open a PR.
 
@@ -84,7 +84,7 @@ Any USB mic works, but it's worth spending a little extra on, and it needs a win
 
 ## Where does the artwork come from?
 
-Public-domain natural-history plates, mostly from Wikimedia Commons and rawpixel. Every cut-out records the plate it came from in its style's [manifest.json](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/manifest.json), and the works and their terms are listed in [ATTRIBUTION.md](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/ATTRIBUTION.md).
+Public-domain natural-history plates, mostly from Wikimedia Commons and rawpixel. Every cut-out records the plate it came from in its style's [manifest.json](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/manifest.json), and the works and their terms are listed in [ATTRIBUTION.md](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/ATTRIBUTION.md). On the web page, the info icon in the top left links each bird on the page to the plate it was cut from.
 
 ## Is any of the included art AI-generated?
 
@@ -104,7 +104,7 @@ Already using `:8080` for BirdNET-Go? The installer lets you put the frame on [a
 
 ## Where are the settings?
 
-On `http://<host>.local:8080/admin`. The root path is the kiosk, which is deliberately just the picture.
+On `http://<host>.local:8080/admin`. The root path is the kiosk, which is deliberately just the picture. Tap it or move the mouse, and the gear icon in the top right corner opens the settings.
 
 ## What's planned?
 
