@@ -61,9 +61,8 @@ can hang anywhere.
 | Frame | [IKEA RÖDALM 21x30](https://www.ikea.com/gb/en/p/roedalm-frame-oak-effect-50566393/) (A4) |
 
 - **Any 40-pin Pi drives the panel** - thanks to Pimoroni's
-  [`inky`](https://github.com/pimoroni/inky) library. A Zero 2 W renders more
-  slowly, which you might not notice on a panel that takes half a minute anyway.
-  [Alternatives](#alternatives) says what's verified.
+  [`inky`](https://github.com/pimoroni/inky) library (a Zero 2 W is officially supported, it
+  just takes a little longer to render a collage). [Alternatives](#alternatives) says what's verified.
 - **The cooler is optional.** Nothing is classifying around the clock here, so
   the Pi pretty much idles between renders.
 - **Less storage.** No sound clips, no detection database.
@@ -84,6 +83,7 @@ This setup swaps the Raspberry Pi for a small, power-efficient microcontroller t
 | Frame | [IKEA RÖDALM 21x30](https://www.ikea.com/gb/en/p/roedalm-frame-oak-effect-50566393/) (A4) |
 
 - Seeed Studio also sells the board and panel together as a [kit](https://www.seeedstudio.com/XIAO-ePaper-DIY-Kit-EE02-for-13-3-Spectratm-6-E-Ink.html).
+- See [fugleramme/clients](https://github.com/fugleramme/clients) for the firmware.
 
 ## Microphones
 
@@ -106,8 +106,7 @@ the capsule drowns out everything else).
 
 ## Alternatives
 
-- **Other boards.** A **Pi 4** and a **Pi Zero 2 W** both work - people are running them, the Zero just renders more slowly. A **Pi 5 with 1 GB** should be plenty for a frame that isn't also classifying. (None of these are officially supported
-  yet, only because I don't have units to verify on).
+- **Other boards.** A **Pi 4** and a **Pi Zero 2 W** are both officially supported - people are running them. The Zero takes a little longer to render a collage, about 25 seconds for 20 birds and a minute for 50 (single-bird modes are unaffected). A **Pi 3A+** should do the same (untested). A **Pi 5 with 1 GB** should be plenty for a frame that isn't also classifying.
 - **NVMe instead of microSD** spares the card BirdNET-Go's constant writes, but the HAT/Base adds cost, height and heat for a mostly idle workload - and the drives are crazy expensive right now.
 - **Other Inky displays** work, you just lose resolution and size. The 7.3" fits a smaller frame, see [Mounting](mounting.md). Alternatively skip the panel: the frame serves the same page as a web kiosk, on a TV, over HDMI or headless - see [Screens](screens.md).
 

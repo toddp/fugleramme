@@ -8,6 +8,7 @@ import logging
 import re
 import signal
 from dataclasses import replace
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -17,7 +18,7 @@ from PIL import Image
 from fugleramme import api, modes, service
 from fugleramme.config import Config
 from fugleramme.settings import Settings, SettingsStore
-from fugleramme.status import Status
+from fugleramme.status import MatTest, Status
 
 
 class _Stop(Exception):
@@ -33,6 +34,14 @@ def images(tmp_path):
     (style / "perches").mkdir()
     Image.new("RGBA", (80, 60), (20, 20, 20, 255)).save(style / "perches" / "twig.png")
     return tmp_path / "images"
+
+
+@pytest.fixture(autouse=True)
+def no_wifi_setup():
+    """Where sudo works, as on a CI runner, service.run starts the Wi-Fi thread, and its
+    subprocess calls poll the time.sleep these tests replace."""
+    with patch.object(service, "_wifi_setup", return_value=None):
+        yield
 
 
 def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
@@ -300,11 +309,20 @@ def test_no_floor_is_the_shipped_default(tmp_path):
     assert service._due(0, service.time.monotonic())
 
 
-def test_with_the_e6_page_on_the_loop_lays_out_and_hands_over_a_13_inch_page(
-    tmp_path, images, detector
+@pytest.mark.parametrize(
+    ("inky", "external_panel_size", "hung", "renders"),
+    [
+        (None, "", (1200, 1600), 1),  # nothing picked and no Inky: the 13.3"
+        (None, "7.3", (480, 800), 1),
+        ((800, 480), "", (480, 800), 1),  # nothing picked: the Inky's page, as before the pick
+        ((800, 480), "13.3", (1200, 1600), 2),  # a page of its own, the Inky keeping its own
+    ],
+)
+def test_with_the_e6_page_on_the_loop_hands_over_a_page_at_the_external_panel_s_size(
+    tmp_path, images, detector, inky, external_panel_size, hung, renders
 ):
-    """No Inky Impression connected, so the external e-ink panel is the glass: its own
-    edges, and the dithered page left where /frame.e6 packs it from."""
+    """The external e-ink panel takes its own size and edges, and the dithered page
+    is left where /frame.e6 packs it from. This frame's Inky still gets its own."""
     url, _httpd = detector(count=40, seed=0)
     config = Config(
         images_dir=images,
@@ -315,7 +333,13 @@ def test_with_the_e6_page_on_the_loop_lays_out_and_hands_over_a_13_inch_page(
         config_path=tmp_path / "settings.json",
     )
     store = SettingsStore(config.config_path, Settings(detector_url=url))
-    store.update(external_panel=True, rotation=90, margin_lock=False, margin_top=20)
+    store.update(
+        external_panel=True,
+        external_panel_size=external_panel_size,
+        rotation=90,
+        margin_lock=False,
+        margin_top=20,
+    )
     statuses: list[Status] = []
 
     def status() -> Status:
@@ -325,8 +349,19 @@ def test_with_the_e6_page_on_the_loop_lays_out_and_hands_over_a_13_inch_page(
     def sleep(_seconds):
         raise _Stop
 
+    pushed: list[tuple[int, int]] = []
+    panel = (
+        SimpleNamespace(
+            resolution=inky, driver="", push=lambda image, _rotation: pushed.append(image.size)
+        )
+        if inky
+        else None
+    )
+
     with (
         patch.object(service.updates, "available", return_value=None),
+        patch.object(service, "init_panel", return_value=panel),
+        patch.object(service.buttons, "watch"),
         patch.object(service, "Status", status),
         patch.object(service.modes, "render", side_effect=modes.render) as render,
         patch.object(service.time, "sleep", sleep),
@@ -334,10 +369,39 @@ def test_with_the_e6_page_on_the_loop_lays_out_and_hands_over_a_13_inch_page(
     ):
         service.run(config)
 
+    assert render.call_count == renders
     ctx = render.call_args.args[0]
     assert 0.2 in ctx.margin and len(set(ctx.margin)) == 2  # the one edge set on its own
     image, rotation = statuses[0].frame
-    assert (image.mode, image.size, rotation) == ("P", (1200, 1600), 90)
+    assert (image.mode, image.size, rotation) == ("P", hung, 90)
+    assert pushed == ([(480, 800)] if inky else [])
+
+
+def test_the_allocator_is_pinned_before_the_web_server_starts(tmp_path, images):
+    """The server's threads are the ones whose freed renders glibc kept, so the pin has
+    to hold before the first of them exists."""
+    config = Config(
+        images_dir=images,
+        detector_url=None,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    order: list[str] = []
+
+    def serve(*_args):
+        order.append("serve")
+        raise _Stop
+
+    with (
+        patch.object(service, "_pin_mmap_threshold", lambda: order.append("pin")),
+        patch.object(service, "serve", serve),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+
+    assert "pin" in order[: order.index("serve")]
 
 
 @pytest.mark.parametrize("signal_code", [signal.SIGINT, signal.SIGTERM])
@@ -378,3 +442,57 @@ def test_signal_runs_the_shutdown_handler(tmp_path, images, detector, signal_cod
 
     assert mock_server.shutdown_calls == 1
     assert mock_server.server_close_calls == 1
+
+
+def test_a_margin_test_paints_the_glass_and_goes_past_the_floor_both_ways(
+    tmp_path, images, detector
+):
+    """The test reaches the glass at once and so does the page after it, whatever the
+    floor says, and the external panel's page never sees it."""
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    store = SettingsStore(config.config_path, Settings(detector_url=url))
+    store.update(refresh_minutes=10)
+    status = Status()
+    pushed: list[Image.Image] = []
+    framed: list[Image.Image] = []
+    panel = SimpleNamespace(
+        resolution=(800, 480), driver="", push=lambda image, _rotation: pushed.append(image)
+    )
+    ticks = 0
+
+    def sleep(_seconds):
+        nonlocal ticks
+        ticks += 1
+        assert status.frame is not None
+        framed.append(status.frame[0])
+        if ticks == 1:
+            status.mat_test = MatTest(4, (20, 0, 0, 0), service.time.monotonic() + 60)
+        if ticks == 2:
+            status.mat_test = MatTest(4, (20, 0, 0, 0), service.time.monotonic() - 1)
+        if ticks == 3:
+            raise _Stop
+
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service, "init_panel", return_value=panel),
+        patch.object(service.buttons, "watch"),
+        patch.object(service, "Status", return_value=status),
+        patch.object(service.time, "sleep", sleep),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+
+    page, tested, back = pushed
+    black = 0  # the driver's index
+    assert tested.getpixel((400, 10)) == black and tested.getpixel((400, 470)) != black
+    assert page.getpixel((400, 10)) != black and back.getpixel((400, 10)) != black
+    assert framed[1] is framed[0]  # the test was not handed to /frame.e6
+    assert status.mat_test is None

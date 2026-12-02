@@ -9,12 +9,16 @@ import json
 import logging
 import re
 import socket
+import struct
 import threading
 import time
 import urllib.parse
 import urllib.request
+from dataclasses import replace
+from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer
 from types import SimpleNamespace
+from urllib.parse import urljoin
 
 import pytest
 from PIL import Image
@@ -23,7 +27,7 @@ from fugleramme import api, birdweather, fake
 from fugleramme.api import ApiSource
 from fugleramme.settings import Settings, SettingsStore
 from fugleramme.status import Status
-from fugleramme.web import LOGIN, LOGOUT, admin, server
+from fugleramme.web import LOGIN, LOGOUT, STATIC_DIR, admin, base_path, server
 
 SETTINGS = "s.json"
 PASSWORD = "wren-house"
@@ -119,8 +123,9 @@ BROWSER = {"Accept": "text/html,application/xhtml+xml"}
     [
         ("/", "text/html; charset=utf-8"),
         ("/index.html", "text/html; charset=utf-8"),
+        ("/plain", "text/html; charset=utf-8"),
         ("/admin.css", "text/css; charset=utf-8"),
-        ("/admin.js", "text/javascript; charset=utf-8"),
+        ("/admin/main.js", "text/javascript; charset=utf-8"),
         ("/admin", "text/html; charset=utf-8"),
         ("/collage.png", "image/png"),
         ("/preview.png", "image/png"),
@@ -293,6 +298,29 @@ def test_the_e6_page_is_open_like_the_kiosk(tmp_path, source):
         assert _fetch(base + "/frame.e6")[0] == 200
 
 
+def test_the_png_page_is_the_loop_s_frame_in_the_panel_s_native_orientation(ext_eink_panel):
+    """What a panel driven through inky pushes unrotated."""
+    ext_eink_panel.status.frame = (Image.new("P", (1200, 1600), 2), 90)
+    status, headers, body = _fetch(ext_eink_panel.base + "/frame.png")
+
+    image = Image.open(io.BytesIO(body))
+    assert status == 200 and headers["Content-Type"] == "image/png"
+    assert (image.mode, image.size) == ("P", (1600, 1200))
+
+
+def test_the_png_page_follows_the_e6_page_s_switch_and_first_render(ext_eink_panel):
+    assert _fetch(ext_eink_panel.base + "/frame.png")[0] == 503
+    ext_eink_panel.store.update(external_panel=False)
+    assert _fetch(ext_eink_panel.base + "/frame.png")[0] == 404
+
+
+def test_an_unchanged_png_page_revalidates_to_304(ext_eink_panel):
+    ext_eink_panel.status.frame = (_dithered(1), 0)
+    etag = _fetch(ext_eink_panel.base + "/frame.png")[1]["ETag"]
+    ext_eink_panel.store.update(refresh_minutes=30)  # in e6's header, not in a PNG
+    assert _fetch(ext_eink_panel.base + "/frame.png", headers={"If-None-Match": etag})[0] == 304
+
+
 def test_with_the_e6_page_on_the_frame_is_laid_out_for_a_13_inch_panel(ext_eink_panel):
     """No Inky Impression connected, but a panel all the same: its edges, and a preview
     in its shape."""
@@ -300,6 +328,78 @@ def test_with_the_e6_page_on_the_frame_is_laid_out_for_a_13_inch_panel(ext_eink_
     assert 'name="margin_top"' in page
     assert "not detected" in page  # the Inky row still tells the truth
     assert _size(_fetch(ext_eink_panel.base + "/preview.png")[2]) == (1440, 1080)
+
+
+def test_the_picked_panel_size_lays_out_the_page_and_its_e6(ext_eink_panel):
+    ext_eink_panel.store.update(external_panel_size="7.3")
+    assert _size(_fetch(ext_eink_panel.base + "/preview.png")[2]) == (1800, 1080)
+
+    ext_eink_panel.status.frame = (Image.new("P", (480, 800), 1), 90)
+    assert _size(_fetch(ext_eink_panel.base + "/frame.png")[2]) == (800, 480)
+    status, _headers, body = _fetch(ext_eink_panel.base + "/frame.e6")
+    assert status == 200
+    assert struct.unpack_from("<HHI", body, 8) == (800, 480, 192_000)
+
+
+def test_the_7_5_inch_panel_size_lays_out_the_page_and_its_e6(ext_eink_panel):
+    ext_eink_panel.store.update(external_panel_size="7.5")
+    assert _size(_fetch(ext_eink_panel.base + "/preview.png")[2]) == (1843, 1080)
+
+    ext_eink_panel.status.frame = (Image.new("P", (1024, 600), 1), 0)
+    assert _size(_fetch(ext_eink_panel.base + "/frame.png")[2]) == (1024, 600)
+    status, _headers, body = _fetch(ext_eink_panel.base + "/frame.e6")
+    assert status == 200
+    assert struct.unpack_from("<HHI", body, 8) == (1024, 600, 307_200)
+    assert len(body) == 20 + 307_200
+
+
+def test_the_e6_page_is_not_there_for_a_panel_it_cannot_pack(ext_eink_panel):
+    ext_eink_panel.store.update(external_panel_size="4")
+    ext_eink_panel.status.frame = (Image.new("P", (640, 400), 1), 0)
+
+    status, headers, body = _fetch(ext_eink_panel.base + "/frame.e6")
+    assert status == 404 and b'7.3", 7.5" and 13.3"' in body
+    assert headers["Fugleramme-Rotation"] == "0"
+
+
+@pytest.mark.parametrize("route", ["/frame.e6", "/frame.png"])
+def test_every_answer_to_an_external_panel_carries_the_rotation_and_time(ext_eink_panel, route):
+    url = ext_eink_panel.base + route
+    ext_eink_panel.store.update(rotation=90)
+
+    def answer(headers: dict | None = None) -> tuple[int, str]:
+        status, sent, _body = _fetch(url, headers=headers)
+        sent_at = datetime.fromisoformat(sent["Fugleramme-Time"])
+        assert sent_at.utcoffset() == datetime.now().astimezone().utcoffset()
+        assert abs((datetime.now().astimezone() - sent_at).total_seconds()) < 5
+        return status, sent["Fugleramme-Rotation"]
+
+    assert answer() == (503, "90")
+
+    ext_eink_panel.status.frame = (Image.new("P", (1200, 1600), 1), 90)
+    assert answer() == (200, "90")
+    etag = _fetch(url)[1]["ETag"]
+    assert answer({"If-None-Match": etag}) == (304, "90")
+
+    ext_eink_panel.store.update(external_panel=False, rotation=270)
+    assert answer() == (404, "270")
+
+
+@pytest.mark.parametrize("route", ["/collage.png", "/health"])
+def test_the_client_headers_are_only_on_the_external_panel_s_pages(ext_eink_panel, route):
+    ext_eink_panel.status.frame = (_dithered(1), 0)
+    status, headers, _body = _fetch(ext_eink_panel.base + route)
+    assert status == 200 and "Fugleramme-Rotation" not in headers
+    assert "Fugleramme-Time" not in headers
+
+
+def test_the_preview_follows_this_frame_s_inky_whatever_the_external_size(tmp_path, source):
+    store = SettingsStore(
+        tmp_path / SETTINGS, Settings(external_panel=True, external_panel_size="4")
+    )
+    panel = SimpleNamespace(resolution=(800, 480))
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store, panel=panel):
+        assert _size(_fetch(base + "/preview.png")[2]) == (1800, 1080)
 
 
 def test_the_admin_form_switches_the_e6_page(frame, tmp_path):
@@ -396,7 +496,7 @@ def test_a_refused_station_is_named_on_the_page_it_comes_back_to(frame, tmp_path
     assert SettingsStore(tmp_path / SETTINGS).get().detector_station == ""
 
     _status, _headers, page = _fetch(frame + headers["Location"])
-    assert b"Not saved. &quot;nest box&quot; is not a BirdWeather station." in page
+    assert b"Not saved. &#34;nest box&#34; is not a BirdWeather station." in page
 
 
 def test_a_station_is_saved_from_its_id(frame, tmp_path):
@@ -456,19 +556,23 @@ def test_every_route_is_either_the_kiosk_or_behind_the_password(tmp_path, source
         Status(),
     )
     known = set(server.FILES) | set(handler.ROUTES) | {"/detector"}  # /detector is POST-only
-    assert known - server.GATED == {
+    scripts = {route for route in server.FILES if route.startswith("/admin/")}
+    assert scripts and known - server.GATED - scripts == {
         "/",
         "/index.html",
+        "/plain",
         "/admin.css",
-        "/admin.js",
         "/apple-touch-icon.png",
         "/icon-512.png",
         "/favicon.png",
         "/manifest.webmanifest",
         "/collage.png",
         "/frame.e6",
+        "/frame.png",
         "/state",
+        "/info",
         "/paper.png",
+        "/title.ttf",
         "/health",
     }
 
@@ -490,8 +594,10 @@ def test_a_password_leaves_the_kiosk_open(locked):
     """The kiosk is the product: a password must not shut strangers out of the birds."""
     for route in (
         "/",
+        "/plain",
         "/collage.png",
         "/state",
+        "/info",
         "/paper.png",
         "/admin.css",
         "/health",
@@ -502,11 +608,59 @@ def test_a_password_leaves_the_kiosk_open(locked):
         assert _fetch(locked + route)[0] == 200
 
 
+def _heard(*names: str) -> list[fake.Detection]:
+    """One detection a minute ago per name, newest first."""
+    now = datetime.now().astimezone()
+    return [
+        fake.Detection(len(names) - i, now - timedelta(minutes=i + 1), name, 0.9, False)
+        for i, name in enumerate(names)
+    ]
+
+
+def test_the_info_panel_lists_the_birds_on_the_page_most_heard_first(tmp_path, source):
+    """Only what the page draws: the crow has no plate here, so it has no row."""
+    rows = _heard("Parus major", "Turdus merula", "Corvus cornix", "Turdus merula")
+    for base in _serve(tmp_path, source(rows=rows)):
+        html = _fetch(base + "/info")[2].decode()
+        assert "<h2>2 birds heard in the last 24 hours</h2>" in html
+        assert re.findall(r"<tr><td>(.+?)</td><td>.+?</td><td>(\d+)</td></tr>", html) == [
+            ("Turdus merula", "2"),
+            ("Parus major", "1"),
+        ]
+        assert "ATTRIBUTION.md" in html and "CC BY-SA 4.0" in html
+
+
+@pytest.mark.parametrize(
+    ("mode", "lines"),
+    [
+        ("latest", ("The bird heard most recently", "<p>Heard ")),
+        ("arrival", ("The newest bird at this station", " species heard here</p>")),
+    ],
+)
+def test_the_info_panel_of_a_single_bird_page_is_about_that_bird(tmp_path, source, mode, lines):
+    store = SettingsStore(tmp_path / SETTINGS, Settings(mode=mode))
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store):
+        html = _fetch(base + "/info")[2].decode()
+        assert re.search(r"<h2>(Parus major|Turdus merula)</h2>", html)
+        assert all(line in html for line in lines)
+        assert "<p>Artwork by Classic</p>" in html and "<table>" not in html
+
+
+def test_the_info_panel_names_the_ranking_once_the_limit_is_reached(tmp_path, source):
+    store = SettingsStore(tmp_path / SETTINGS, Settings(species_limit=1))
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store):
+        html = _fetch(base + "/info")[2].decode()
+        assert "<h2>1 bird heard in the last 24 hours <span>(the most heard)</span></h2>" in html
+
+
 def test_every_icon_in_the_manifest_has_its_declared_size(locked):
     manifest = json.loads(_fetch(locked + "/manifest.webmanifest")[2])
     for icon in manifest["icons"]:
         width, height = map(int, icon["sizes"].split("x"))
-        assert _size(_fetch(locked + icon["src"])[2]) == (width, height)
+        assert _size(_fetch(urljoin(locked + "/manifest.webmanifest", icon["src"]))[2]) == (
+            width,
+            height,
+        )
 
 
 def test_signing_in_opens_the_admin_and_signing_out_shuts_it(locked):
@@ -836,3 +990,207 @@ def test_a_signed_out_post_saves_nothing(locked, tmp_path):
 
     _post(locked + "/admin", {"mode": "latest"}, _signed_in(locked))
     assert SettingsStore(tmp_path / SETTINGS).get().mode == "latest"
+
+
+def test_a_press_from_another_machine_is_the_button_s_settings_write(ext_eink_panel):
+    assert _post(ext_eink_panel.base + "/press", {"button": "B"})[0] == 204
+    assert ext_eink_panel.store.get().show_names is False
+
+
+def test_a_press_names_a_button_the_panel_has(ext_eink_panel):
+    assert _post(ext_eink_panel.base + "/press", {"button": "E"})[0] == 400
+
+
+def test_a_press_is_not_there_until_the_external_panel_is_switched_on(frame):
+    assert _post(frame + "/press", {"button": "B"})[0] == 404
+
+
+@pytest.fixture
+def locked_panel(tmp_path, source):
+    store = SettingsStore(
+        tmp_path / SETTINGS,
+        Settings(admin_password=PASSWORD, require_sign_in=True, external_panel=True),
+    )
+    yield from _serve(tmp_path, source(count=40, seed=0), store=store)
+
+
+def test_a_press_on_a_locked_frame_takes_the_admin_password(locked_panel):
+    """A headless client cannot hold a browser session, so it sends the password."""
+    assert _post(locked_panel + "/press", {"button": "B"})[0] == 401
+    assert _post(locked_panel + "/press", {"button": "B", "password": "sparrow"})[0] == 401
+    assert _post(locked_panel + "/press", {"button": "B", "password": PASSWORD})[0] == 204
+
+
+def test_wrong_press_passwords_are_held_to_the_sign_in_limit(locked_panel):
+    """Otherwise /press would be a way to guess the admin password unthrottled."""
+    for _ in range(server.TRIES):
+        assert _post(locked_panel + "/press", {"button": "B", "password": "sparrow"})[0] == 401
+    status, headers, _body = _post(locked_panel + "/press", {"button": "B", "password": PASSWORD})
+    assert status == 429
+    assert headers["Retry-After"] == str(server.WINDOW)
+    assert _post(locked_panel + LOGIN, {"password": PASSWORD})[0] == 429
+
+
+def test_a_press_without_a_password_is_not_a_guess(locked_panel):
+    """A client nobody has given the password must not lock the owner out."""
+    for _ in range(server.TRIES):
+        assert _post(locked_panel + "/press", {"button": "B"})[0] == 401
+    assert _post(locked_panel + "/press", {"button": "B", "password": PASSWORD})[0] == 204
+
+
+def test_a_phone_on_the_setup_hotspot_only_ever_gets_the_portal(tmp_path, source, monkeypatch):
+    """#308: the hotspot serves the portal, never the admin or the kiosk, and the portal's
+    post hands the network to the Wi-Fi setup."""
+    from fugleramme import wifi
+
+    joined = []
+    status = Status(wifi=wifi.State(available=True, up=True, name="Fugleramme-A215"))
+    handler = server.make_handler(
+        source(count=5, seed=0),
+        tmp_path / "images",
+        SettingsStore(tmp_path / SETTINGS),
+        None,
+        status,
+        SimpleNamespace(join=lambda *picked: joined.append(picked)),
+        "http://crow.local:8080",
+    )
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=lambda: httpd.serve_forever(poll_interval=0.01), daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        monkeypatch.setattr(wifi, "on_hotspot", lambda address: True)
+        for path in ("/admin", "/", "/hotspot-detect.html", "/frame.png"):
+            code, _headers, body = _fetch(base + path)
+            assert code == 200
+            assert b"Connect the frame to Wi-Fi" in body
+        code, _headers, body = _post(base + "/join", {"ssid": "Home", "password": "pw"})
+        assert code == 200
+        assert b"http://crow.local:8080" in body
+        assert joined == [("Home", "pw", False)]
+
+        # Kubernetes' default pod CIDR is 10.42.0.0/24: a reverse proxy there is not a phone.
+        status.wifi = None
+        code, _headers, body = _fetch(base + "/admin")
+        assert code == 200
+        assert b"Connect the frame to Wi-Fi" not in body
+
+        monkeypatch.setattr(wifi, "on_hotspot", lambda address: False)
+        code, _headers, body = _fetch(base + "/admin")
+        assert b"Connect the frame to Wi-Fi" not in body
+    finally:
+        httpd.shutdown()
+
+
+def test_the_kiosk_shows_the_setup_screen_while_the_hotspot_is_up(tmp_path, source):
+    """#308: an HDMI screen on the Pi reads the kiosk from localhost, which is not the hotspot."""
+    from fugleramme import wifi
+
+    status = Status()
+    handler = server.make_handler(
+        source(count=5, seed=0),
+        tmp_path / "images",
+        SettingsStore(tmp_path / SETTINGS),
+        None,
+        status,
+    )
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=lambda: httpd.serve_forever(poll_interval=0.01), daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        birds = json.loads(_fetch(base + "/state")[2])["token"]
+        status.wifi = wifi.State(available=True, up=True, name="Fugleramme-A215")
+        assert json.loads(_fetch(base + "/state")[2])["token"] != birds
+        code, _headers, body = _fetch(base + "/collage.png")
+        assert code == 200
+        assert Image.open(io.BytesIO(body)).mode == "LA"  # ink over the kiosk's paper
+
+        status.wifi = replace(status.wifi, up=False)
+        assert json.loads(_fetch(base + "/state")[2])["token"] == birds
+    finally:
+        httpd.shutdown()
+
+
+@pytest.fixture
+def inky(tmp_path, source):
+    """A frame with an Inky attached."""
+    store = SettingsStore(tmp_path / SETTINGS)
+    status = Status()
+    panel = SimpleNamespace(resolution=(800, 480))
+    for base in _serve(tmp_path, source(count=40, seed=0), store, panel, status):
+        yield SimpleNamespace(base=base, store=store, status=status)
+
+
+def test_a_margin_test_takes_the_form_s_edges_without_saving_them(inky):
+    form = {admin.CHECKBOXES: "margin_lock", "margin_top": "12"}  # Uniform unticked
+    assert _post(inky.base + "/mat-test", form)[0] == 204
+    assert inky.status.mat_test is not None
+    assert inky.status.mat_test.edges == (12, 4, 4, 4)
+    assert inky.store.get().margin_lock
+
+
+def test_a_save_ends_the_margin_test(inky):
+    _post(inky.base + "/mat-test", {"margin": "10"})
+    _post(inky.base + "/admin", {"margin": "10"})
+    assert inky.status.mat_test is None
+    assert inky.store.get().margin == 10
+
+
+def test_a_margin_test_paints_the_kiosk_and_moves_its_token(frame):
+    """A frame with no Inky tests on its web view; the kiosk reloads on the token."""
+    token = json.loads(_fetch(frame + "/state")[2])["token"]
+    assert _post(frame + "/mat-test", {"margin": "20"})[0] == 204
+    assert json.loads(_fetch(frame + "/state")[2])["token"] != token
+    page = Image.open(io.BytesIO(_fetch(frame + "/collage.png")[2])).convert("RGB")
+    assert page.getpixel((5, 5)) == (0, 0, 0)
+    assert page.getpixel((page.width // 2, page.height // 2)) != (0, 0, 0)
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [("", ""), ("/", ""), ("frame", "/frame"), ("/frame/", "/frame"), ("//a//b/", "/a/b")],
+)
+def test_a_base_path_has_one_spelling(raw, expected):
+    assert base_path(raw) == expected
+
+
+@pytest.fixture
+def prefixed(locked, monkeypatch):
+    monkeypatch.setattr(server, "BASE_PATH", "/frame")
+    return locked
+
+
+def test_the_base_path_is_taken_off_the_request_and_a_proxy_may_do_it_instead(prefixed):
+    assert _fetch(prefixed + "/frame/state")[0] == 200
+    assert _fetch(prefixed + "/state")[0] == 200
+
+
+def test_the_bare_base_path_asks_for_its_slash(prefixed):
+    status, headers, _body = _fetch(prefixed + "/frame", follow=False)
+    assert (status, headers["Location"]) == (308, "/frame/")
+    status, headers, _body = _fetch(prefixed + "/frame?v=1", follow=False)
+    assert (status, headers["Location"]) == (308, "/frame/?v=1")
+
+
+def test_redirects_and_the_session_cookie_keep_to_the_base_path(prefixed):
+    status, headers, _body = _post(prefixed + "/frame" + LOGIN, {"password": PASSWORD})
+    assert (status, headers["Location"]) == (303, "/frame/admin")
+    assert "Path=/frame;" in headers["Set-Cookie"]
+    status, headers, _body = _fetch(prefixed + "/frame/admin", headers=BROWSER, follow=False)
+    assert (status, headers["Location"]) == (303, "/frame" + LOGIN)
+
+
+def test_without_a_base_path_the_cookie_covers_the_site(locked):
+    _status, headers, _body = _post(locked + LOGIN, {"password": PASSWORD})
+    assert "Path=/;" in headers["Set-Cookie"]
+
+
+def test_no_page_script_or_manifest_names_a_path_from_the_root():
+    # Any quoted path, however the script uses it. One joined onto an address
+    # (`birdnet + "/ui/..."`) is the detector's path, not the frame's.
+    absolute = re.compile(
+        r"""(?:href|src|action)\s*=\s*["'`]/(?!/)|url\(/|(?<!\+ )["'`]/[a-z]|start_url"\s*:\s*"/"""
+    )
+    shipped = {".html", ".js", ".css", ".webmanifest"}
+    files = [f for f in STATIC_DIR.parent.rglob("*") if f.suffix in shipped]
+    assert files
+    assert [f.name for f in files if absolute.search(f.read_text())] == []

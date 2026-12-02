@@ -12,7 +12,13 @@ from dataclasses import replace
 import pytest
 from PIL import Image, ImageDraw
 
-from fugleramme.config import DEFAULT_DETECTOR_URL, FALLBACK_PANEL_RESOLUTION, WEB_HEIGHTS
+from fugleramme.config import (
+    DEFAULT_DETECTOR_URL,
+    DEFAULT_PANEL_SIZE,
+    PANEL_SIZES,
+    SAME_AS_INKY,
+    WEB_HEIGHTS,
+)
 from fugleramme.languages import NONE, SCIENTIFIC
 from fugleramme.panel import _TRANSPOSE
 from fugleramme.render.fonts import DEFAULT_FONT, DEFAULT_LABEL_SIZE
@@ -22,6 +28,7 @@ from fugleramme.settings import (
     LOOKBACK_OPTIONS,
     MARGIN_CEILING,
     ROTATIONS,
+    TODAY,
     Settings,
     SettingsStore,
     from_env,
@@ -281,7 +288,7 @@ def test_a_panel_less_kiosk_defaults_to_the_fallback_panel_s_page(tmp_path, reso
     path = tmp_path / "settings.json"
     path.write_text(json.dumps({"web_resolution": resolution, "rotation": rotation}))
     settings = SettingsStore(path).get()
-    assert settings.web_size(None) == settings.web_size(FALLBACK_PANEL_RESOLUTION)
+    assert settings.web_size(None) == settings.web_size(PANEL_SIZES[DEFAULT_PANEL_SIZE])
 
 
 def test_the_kiosk_shape_settings_fall_back_and_arrive_as_form_strings(tmp_path):
@@ -303,9 +310,23 @@ def test_all_time_is_a_lookback_the_admin_offers(tmp_path):
     assert SettingsStore(path).get().lookback_hours == ALL_TIME
 
 
-def test_all_time_sorts_as_the_longest_window():
+def test_the_windows_sort_as_the_admin_lists_them():
     hours = [h for h, _ in LOOKBACK_OPTIONS]
-    assert sorted(hours, key=lookback_order) == sorted(h for h in hours if h) + [ALL_TIME]
+    assert sorted(hours, key=lookback_order) == hours
+    assert hours[-1] == ALL_TIME
+    assert hours.index(TODAY) == hours.index(24) - 1
+
+
+def test_today_survives_the_form_and_the_file(tmp_path):
+    store = SettingsStore(tmp_path / "settings.json")
+    assert store.update(lookback_hours=str(TODAY)).lookback_hours == TODAY
+    assert json.loads(store.path.read_text())["lookback_hours"] == TODAY
+
+
+def test_today_looks_back_to_midnight():
+    hours = Settings(lookback_hours=TODAY).window_hours()
+    assert 0 < hours <= 25  # a day that falls back an hour is 25 long
+    assert Settings(lookback_hours=12).window_hours() == 12
 
 
 def test_a_window_of_minutes_survives_the_form_and_the_file(tmp_path):
@@ -518,6 +539,21 @@ def test_the_external_panel_is_off_until_seeded_or_saved(tmp_path, monkeypatch):
     assert SettingsStore(path, Settings()).get().external_panel is False
 
 
+def test_the_panel_size_follows_the_inky_until_another_is_saved(tmp_path):
+    """Following the Inky, else the 13.3", is what the external panel got before
+    there was a choice."""
+    path = tmp_path / "s.json"
+    assert SettingsStore(path).get().external_panel_size == SAME_AS_INKY
+
+    path.write_text(json.dumps({"external_panel_size": "7.3"}))
+    assert SettingsStore(path).get().external_panel_size == "7.3"
+    path.write_text(json.dumps({"external_panel_size": "7.5"}))
+    assert SettingsStore(path).get().external_panel_size == "7.5"
+    for nonsense in ("8", "1600x1200", None, ["13.3"]):
+        path.write_text(json.dumps({"external_panel_size": nonsense}))
+        assert SettingsStore(path).get().external_panel_size == SAME_AS_INKY
+
+
 def test_a_seeded_rotation_never_turns_a_page_the_file_holds_flat(tmp_path, monkeypatch):
     """A container seeded with FUGLERAMME_ROTATION=90 whose admin later saved 0:
     the file's rotation decides the portrait default, not the seed's."""
@@ -577,3 +613,17 @@ def test_the_public_address_is_kept_by_shape_and_cleared_by_emptying(tmp_path):
     saved = store.update(detector_public_url="https://example.org/birdnet/")
     assert saved.detector_public_url == "https://example.org/birdnet"
     assert store.update(detector_public_url="").detector_public_url == ""
+
+
+def test_wifi_setup_is_on_and_the_hotspot_open_unless_set(tmp_path):
+    settings = SettingsStore(tmp_path / "settings.json").get()
+    assert settings.wifi_setup is True
+    assert settings.hotspot_password == ""
+
+
+@pytest.mark.parametrize(
+    ("typed", "kept"), [("", ""), ("eight888", "eight888"), ("short", ""), ("x" * 64, "")]
+)
+def test_a_hotspot_password_wpa2_would_refuse_is_not_saved(tmp_path, typed, kept):
+    store = SettingsStore(tmp_path / "settings.json")
+    assert store.update(hotspot_password=typed).hotspot_password == kept

@@ -24,14 +24,16 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from PIL import Image
+from PIL import Image, ImageOps
 
+from . import wifi
 from .languages import STATION, Drawable, Namer, english_name, station_locale
 from .names import drawable_keys, image_for, normalize, perches_for, resolve
 from .render import fonts
 from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
 from .render.page import NEW, Edges, day_ordinal
 from .render.plate import effective_margin, render_plate
+from .render.setup import setup_page
 from .source import Source, Species
 
 if TYPE_CHECKING:
@@ -59,6 +61,7 @@ class Context:
     resolution: tuple[int, int]
     show_names: bool
     name_key: bool  # only while names are on
+    name_key_first: bool  # only while name_key is on
     lookback_hours: float
     font_key: str
     label_size: str
@@ -68,12 +71,15 @@ class Context:
     spotlight: bool
     margin: Edges  # of the short side; the settings are percents
     textured: bool = True
+    # The short side of the screen the page is for, when it is drawn at another
+    # size (a kiosk locked to the panel): how small a second language may get.
+    glass: int | None = None
 
     def perches(self):
         return perches_for(self.images_dir, self.style)
 
     def drawable(self):
-        """Species keys this style can draw. One listing, not a glob per name:
+        """Species keys this style can draw. One listing, not a search per name:
         the plate modes ask it of the whole life list on every poll."""
         return drawable_keys(self.images_dir, self.style)
 
@@ -86,8 +92,10 @@ def context(
     resolution: tuple[int, int],
     textured: bool = True,
     panel: bool = False,
+    glass: int | None = None,
 ) -> Context:
-    """`panel`: the page is the panel's or follows it, and takes its edges."""
+    """`panel`: the page is the panel's or follows it, and takes its edges.
+    `glass`: the short side of the screen it is for, if not `resolution`'s."""
     keyed = settings.show_names and settings.name_key
     return Context(
         mode=settings.mode,
@@ -99,7 +107,8 @@ def context(
         resolution=resolution,
         show_names=settings.show_names,
         name_key=keyed,
-        lookback_hours=settings.lookback_hours,
+        name_key_first=keyed and settings.name_key_first,
+        lookback_hours=settings.window_hours(),
         font_key=settings.label_font,
         label_size=settings.label_size,
         species_limit=_key_limit(settings.species_limit) if keyed else settings.species_limit,
@@ -108,6 +117,7 @@ def context(
         spotlight=settings.spotlight,
         margin=Edges(*(m / 100 for m in settings.margins(panel))),
         textured=textured,
+        glass=glass,
     )
 
 
@@ -242,16 +252,19 @@ def _collage(ctx: Context) -> Image.Image:
         ctx.margin,
         ctx.name_key,
         spotlit,
+        ctx.glass,
+        ctx.name_key_first,
     )
 
 
-def _holder(ctx: Context) -> tuple[str, datetime] | None:
-    """The species holding the page, and when it took it - the oldest detection
-    of its unbroken run. A species with no artwork cannot hold the page, so it
-    does not break someone else's run either."""
+def holding(ctx: Context) -> tuple[str, datetime, int] | None:
+    """The species holding the page, when it took it - the oldest detection of
+    its unbroken run - and how many detections that run is. A species with no
+    artwork cannot hold the page, so it does not break someone else's run either."""
     keys = ctx.drawable()
     name: str | None = None
     since: datetime | None = None
+    calls = 0
     for detection in ctx.source.recent(_RECENT_SCAN):  # newest first
         if normalize(detection.scientific_name) not in keys:
             continue
@@ -260,7 +273,13 @@ def _holder(ctx: Context) -> tuple[str, datetime] | None:
         elif detection.scientific_name != name:
             break
         since = detection.detected_at
-    return (name, since) if name and since else None
+        calls += 1
+    return (name, since, calls) if name and since else None
+
+
+def _holder(ctx: Context) -> tuple[str, datetime] | None:
+    held = holding(ctx)
+    return held[:2] if held else None
 
 
 def _latest_key(ctx: Context) -> tuple:
@@ -285,6 +304,14 @@ def _arrival(ctx: Context) -> Species | None:
     return next(
         (s for s in reversed(ctx.source.life_list()) if normalize(s.scientific_name) in keys), None
     )
+
+
+def arrival_place(ctx: Context) -> int | None:
+    """Where the newest arrival stands in the station's life list, counted from 1."""
+    species = _arrival(ctx)
+    if species is None:
+        return None
+    return [s.scientific_name for s in ctx.source.life_list()].index(species.scientific_name) + 1
 
 
 def _arrival_key(ctx: Context) -> tuple:
@@ -349,11 +376,12 @@ def state_key(ctx: Context) -> tuple:
         ctx.mode,
         ctx.style,
         ctx.resolution,
+        ctx.glass,
         ctx.show_names,
         ctx.font_key,
         ctx.label_size,
         ctx.layout if mode.windowed else None,
-        ctx.name_key if mode.windowed else None,
+        (ctx.name_key, ctx.name_key_first) if mode.windowed else None,
         # The plate clamps to its own margin, so a nudge under it must not repaint.
         ctx.margin if mode.windowed else effective_margin(ctx.margin),
         ctx.namer.key,
@@ -389,6 +417,28 @@ def subjects(ctx: Context) -> list[str]:
     return mode_of(ctx.mode).subjects(ctx)
 
 
+def setup_screen(
+    state: wifi.State, settings: Settings, size: tuple[int, int], panel: bool
+) -> Image.Image:
+    """The Wi-Fi setup screen in place of the page: 1-bit with the panel's margins for the
+    panel. For a browser, black ink with the page's margin on nothing, so the kiosk's paper
+    shows through."""
+    top, right, bottom, left = settings.margins(panel)
+    page = setup_page(
+        size,
+        (top / 100, right / 100, bottom / 100, left / 100),
+        state.name,
+        state.password,
+        f"http://{wifi.ADDRESS}",
+        state.error,
+        str(fonts.FONTS_DIR / fonts.FONTS["cormorant"][1]),  # the plates' engraved display italic
+        "1" if panel else "L",
+    )
+    if panel:
+        return page
+    return Image.merge("LA", (Image.new("L", size, 0), ImageOps.invert(page)))
+
+
 _cache: tuple[tuple, bytes] | None = None
 _cache_lock = threading.Lock()
 
@@ -403,6 +453,8 @@ def png_bytes(ctx: Context) -> bytes:
         if _cache is not None and _cache[0] == key:
             return _cache[1]
         buffer = io.BytesIO()
-        render(ctx).save(buffer, format="PNG")
+        # Level 4 of 9: the paper's grain barely compresses, so the levels above it
+        # cost a third of the encode for a file a tenth smaller at most.
+        render(ctx).save(buffer, format="PNG", compress_level=4)
         _cache = (key, buffer.getvalue())
         return _cache[1]

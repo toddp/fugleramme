@@ -30,23 +30,27 @@ import io
 import json
 import logging
 import secrets
+import socket
 import threading
 import time
 from dataclasses import replace
+from datetime import datetime
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import ClassVar
 from urllib.parse import parse_qs, urlencode, urlparse
 
-from .. import __version__, e6, modes, updates
+from .. import __version__, buttons, e6, modes, updates, wifi
 from ..languages import namer
-from ..panel import Panel, resolution_of
+from ..panel import Panel, resolution_of, to_glass
+from ..render.fonts import FONTS_DIR, TITLE_CUT
+from ..render.page import banded
 from ..render.paper import paper_tile
 from ..settings import Settings, SettingsStore, merged
 from ..source import Source, Unavailable
-from ..status import Frame, Status
-from . import LOGIN, LOGOUT, STATIC_DIR, admin
+from ..status import MAT_TEST_SECONDS, Frame, MatTest, Status, under_test
+from . import BASE_PATH, LOGIN, LOGOUT, STATIC_DIR, admin, portal
 
 log = logging.getLogger(__name__)
 
@@ -58,7 +62,16 @@ JSON = "application/json"
 # What a password covers (#52). The kiosk stays open whatever is set: it is the
 # product, and the demo page and the container's healthcheck read it as strangers.
 GATED = frozenset(
-    {"/admin", "/preview.png", "/species", "/stations", "/update", "/detector", LOGOUT}
+    {
+        "/admin",
+        "/preview.png",
+        "/species",
+        "/stations",
+        "/update",
+        "/detector",
+        "/mat-test",
+        LOGOUT,
+    }
 )
 
 COOKIE = "fugleramme_session"
@@ -78,15 +91,25 @@ MAX_BODY = 1024 * 1024  # what BirdNET-Go's API takes; a settings form is bytes
 FILES = {
     "/": ("kiosk.html", HTML),
     "/index.html": ("kiosk.html", HTML),
+    "/plain": ("plain.html", HTML),
     "/admin.css": ("admin.css", "text/css; charset=utf-8"),
-    "/admin.js": ("admin.js", "text/javascript; charset=utf-8"),
     # What a phone or tablet saves to its home screen. iOS asks for the touch icon
     # at the root even on a page that does not link it.
     "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
     "/icon-512.png": ("icon-512.png", "image/png"),
     "/favicon.png": ("favicon.png", "image/png"),
     "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+} | {  # the admin's script, a module per section
+    f"/admin/{js.name}": (f"admin/{js.name}", "text/javascript; charset=utf-8")
+    for js in sorted((STATIC_DIR / "admin").glob("*.js"))
 }
+
+
+@functools.cache
+def _title_font() -> bytes:
+    """The title face of the portal and the admin: Cormorant Garamond, the plates'
+    engraved display italic, cut to the one word it sets."""
+    return (FONTS_DIR / TITLE_CUT).read_bytes()
 
 
 @functools.cache
@@ -94,6 +117,14 @@ def paper_png() -> bytes:
     buffer = io.BytesIO()
     paper_tile().save(buffer, format="PNG")
     return buffer.getvalue()
+
+
+@functools.lru_cache(maxsize=2)
+def _etag(body: bytes) -> str:
+    """A body's ETag, kept for the last two sent. The page is megabytes and is asked for
+    again unchanged, and bytes remember their own hash, so the same object costs no pass
+    over it."""
+    return f'"{hashlib.md5(body).hexdigest()}"'
 
 
 def _key(settings: Settings) -> bytes:
@@ -120,10 +151,23 @@ def _valid(key: bytes, cookie: str) -> bool:
     return when > time.time() and hmac.compare_digest(cookie, _sign(key, when))
 
 
+def _retry_after(status: int) -> dict[str, str] | None:
+    # A refusal says when to come back: the window is what the limiter forgives after.
+    return {"Retry-After": str(WINDOW)} if status == 429 else None
+
+
 def _set_cookie(value: str, seconds: int) -> str:
     # No Secure: the frame is http://<pi>:8080 and the flag would drop the cookie
     # on every LAN install. Lax keeps it off another site's cross-site POST.
-    return f"{COOKIE}={value}; Max-Age={seconds}; Path=/; HttpOnly; SameSite=Lax"
+    return f"{COOKIE}={value}; Max-Age={seconds}; Path={BASE_PATH or '/'}; HttpOnly; SameSite=Lax"
+
+
+def _banded_png(ctx: modes.Context) -> bytes:
+    """The kiosk's page under a margin test, rendered past the page cache so the band
+    never lands in it."""
+    buffer = io.BytesIO()
+    banded(modes.render(ctx).convert("RGB"), ctx.margin, (0, 0, 0)).save(buffer, format="PNG")
+    return buffer.getvalue()
 
 
 def make_handler(
@@ -132,11 +176,13 @@ def make_handler(
     store: SettingsStore,
     panel: Panel | None,
     status: Status,
+    setup: wifi.Setup | None = None,
+    home: str = "",
 ):
     def glass(settings: Settings) -> tuple[int, int] | None:
         """The panel the page is laid out for, or None: nothing for the kiosk to lock to."""
         if panel or settings.external_panel:
-            return resolution_of(panel)
+            return resolution_of(panel, settings.external_panel_size)
         return None
 
     # Held across requests: an outage must not blank every viewer at once. Tied
@@ -146,6 +192,8 @@ def make_handler(
     # The panel page last packed for /frame.e6, the poll it carried, and the frame
     # it was packed from.
     packed: tuple[Frame, int, bytes] | None = None
+    # The same for /frame.png, which carries no poll.
+    pictured: tuple[Frame, bytes] | None = None
     # The kiosk polls every few seconds, so one warning per failed request would
     # never stop. Say it once, and again on recovery.
     unreachable = False
@@ -170,6 +218,22 @@ def make_handler(
         # a served page is not mistaken for the detector having come back.
         degraded = False
 
+        def parse_request(self):
+            """Takes the base path off the request, so a proxy need not."""
+            if not super().parse_request():
+                return False
+            if not BASE_PATH:
+                return True
+            if self.path.split("?", 1)[0] == BASE_PATH:
+                self.send_response(308)
+                self.send_header("Location", BASE_PATH + "/" + self.path[len(BASE_PATH) :])
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return False
+            if self.path.startswith(BASE_PATH + "/"):
+                self.path = self.path[len(BASE_PATH) :]
+            return True
+
         def log_message(self, fmt, *args):
             log.debug("%s %s", self.address_string(), fmt % args)
 
@@ -188,12 +252,14 @@ def make_handler(
             self.end_headers()
             self._body(body)
 
-        def _send_cached(self, body: bytes, content_type: str):
+        def _send_cached(self, body: bytes, content_type: str, extra: dict[str, str] | None = None):
             # no-cache + ETag lets an unchanged refresh return a bodyless 304.
-            etag = f'"{hashlib.md5(body).hexdigest()}"'
+            etag = _etag(body)
             if self.headers.get("If-None-Match") == etag:
                 self.send_response(304)
                 self.send_header("ETag", etag)
+                for name, value in (extra or {}).items():
+                    self.send_header(name, value)
                 self.end_headers()
                 return
             self.send_response(200)
@@ -201,6 +267,8 @@ def make_handler(
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-cache")
             self.send_header("ETag", etag)
+            for name, value in (extra or {}).items():
+                self.send_header(name, value)
             self.end_headers()
             self._body(body)
 
@@ -232,38 +300,30 @@ def make_handler(
             """A browser is sent to the login page; anything else is told plainly.
             The admin's own fetches land here when a session runs out mid-page."""
             if "text/html" not in self.headers.get("Accept", ""):
-                self._send(401, b"sign in at /admin/login", "text/plain")
+                self._send(401, f"sign in at {BASE_PATH}{LOGIN}".encode(), "text/plain")
                 return
             self._redirect(LOGIN)
 
         def _redirect(self, location: str, cookie: str = ""):
             self.send_response(303)
-            self.send_header("Location", location)
+            self.send_header("Location", BASE_PATH + location)
             if cookie:
                 self.send_header("Set-Cookie", cookie)
             self.send_header("Content-Length", "0")
             self.end_headers()
 
         def _login_page(self, error: str = "", status: int = 200):
-            # A refusal says when to come back: the window is what the limiter forgives after.
-            extra = {"Retry-After": str(WINDOW)} if status == 429 else None
-            self._send(status, admin.login_page(error).encode(), HTML, extra)
+            self._send(status, admin.login_page(error).encode(), HTML, _retry_after(status))
 
         def _sign_in(self, form: dict[str, list[str]]):
-            """The password is checked here and nowhere else."""
             settings = store.get()
             if not settings.admin_locked:
                 self._redirect("/admin")  # nothing to sign in to, and no secret to mint
                 return
-            client = self._client()
-            # Bytes: compare_digest refuses a str with an "ø" in it, and the form
-            # body is UTF-8, so the owner's own password would take the door off.
-            typed = form.get("password", [""])[0].encode()
-            refused, code = self._attempt(client, typed, settings.admin_password)
+            refused, code = self._password_refused(form, settings, "admin sign-in")
             if refused:
                 # Written with `guessing` released: a slow reader would hold every
                 # other sign-in behind it.
-                log.warning("Refused admin sign-in from %s: %s", client, refused)
                 self._login_page(refused, code)
                 return
             # Minted on the first sign-in rather than at startup, so a frame nobody
@@ -273,6 +333,31 @@ def make_handler(
             expires = int(time.time()) + SESSION_SECONDS
             cookie = _set_cookie(_sign(_key(settings), expires), SESSION_SECONDS)
             self._redirect("/admin", cookie)
+
+        def _press_refused(self, form: dict[str, list[str]]) -> tuple[str, int]:
+            """Whether a press is refused, and with what. A headless client cannot
+            hold a session, so a locked frame takes the admin password with each
+            press, validated the same way it is during sign in."""
+            settings = store.get()
+            if not settings.admin_locked:
+                return "", 200
+            if not form.get("password", [""])[0]:
+                return "Password required.", 401  # not a guess, so not counted
+            return self._password_refused(form, settings, "press")
+
+        def _password_refused(
+            self, form: dict[str, list[str]], settings: Settings, what: str
+        ) -> tuple[str, int]:
+            """The admin password is checked here and nowhere else: the sign-in and
+            /press post it the same way, and both are held to one limit."""
+            client = self._client()
+            # Bytes: compare_digest refuses a str with an "ø" in it, and the form
+            # body is UTF-8, so the owner's own password would take the door off.
+            typed = form.get("password", [""])[0].encode()
+            refused, code = self._attempt(client, typed, settings.admin_password)
+            if refused:
+                log.warning("Refused %s from %s: %s", what, client, refused)
+            return refused, code
 
         def _attempt(self, client: str, typed: bytes, password: str) -> tuple[str, int]:
             """Whether this guess is refused, and with what. The check and the record
@@ -316,18 +401,48 @@ def make_handler(
                 del attempts[next(iter(attempts))]  # insertion order: the oldest first
             return len(attempts.get(client, [])) >= TRIES
 
+        def _on_hotspot(self) -> bool:
+            """A phone on the Wi-Fi setup hotspot, which only ever gets the portal (#308).
+            The subnet alone is not enough: Kubernetes' default pod CIDR is the same
+            10.42.0.0/24, so a reverse proxy there would otherwise get the portal."""
+            state = status.wifi
+            return state is not None and state.up and wifi.on_hotspot(self.client_address[0])
+
+        def _portal(self, form: dict[str, list[str]] | None = None):
+            # Whether a phone's network check reaches the frame is what decides if the portal
+            # opens by itself, and nothing else shows it.
+            log.info(
+                "Portal: %s %s %s%s",
+                self.client_address[0],
+                self.command,
+                self.headers.get("Host", ""),
+                urlparse(self.path).path,
+            )
+            state = status.wifi or wifi.State()
+            picked = portal.parse(form) if form is not None else None
+            if picked is None or setup is None:
+                networks = [(n.ssid, n.secure) for n in state.networks]
+                error = state.error or ("Pick a network." if form is not None else "")
+                page = portal.choose(state.name, networks, error, _title_font())
+                self._send(200, page.encode(), HTML)
+                return
+            setup.join(*picked)
+            self._send(200, portal.joining(picked[0], home, _title_font()).encode(), HTML)
+
         def _query(self) -> dict[str, list[str]]:
             return parse_qs(urlparse(self.path).query, keep_blank_values=True)
 
         def _context(self, settings: Settings) -> modes.Context:
             attached = glass(settings)
+            locked = settings.web_lock and attached is not None
             return modes.context(
                 source,
                 images_dir,
                 settings,
                 namer(settings.primary_language, settings.secondary_language, store.path.parent),
                 settings.web_size(attached),
-                panel=settings.web_lock and attached is not None,
+                panel=locked,
+                glass=min(attached) if locked and attached else None,
             )
 
         def _edited(self) -> Settings:
@@ -335,12 +450,30 @@ def make_handler(
             preview and its listing show a change before Save."""
             return merged(store.get(), **admin.form_changes(self._query()))
 
+        def _setup_shown(self) -> wifi.State | None:
+            """The hotspot's state while the setup screen stands in for the page (#308). The
+            frame is offline then, so only a browser on the Pi itself or over USB sees it."""
+            state = status.wifi
+            return state if state is not None and state.up else None
+
         def _page_png(self):
             nonlocal last_page, last_from
+            shown = self._setup_shown()
+            if shown is not None:
+                settings = store.get()
+                page = modes.setup_screen(
+                    shown, settings, settings.web_size(glass(settings)), False
+                )
+                buffer = io.BytesIO()
+                page.save(buffer, format="PNG")
+                self._send_cached(buffer.getvalue(), "image/png")
+                return
             if source.base_url != last_from:
                 last_page, last_from = None, source.base_url
+            test = status.testing()
             try:
-                last_page = modes.png_bytes(self._context(store.get()))
+                ctx = self._context(under_test(store.get(), test))
+                last_page = modes.png_bytes(ctx) if test is None else _banded_png(ctx)
             except Unavailable as exc:
                 if last_page is None:
                     raise
@@ -353,27 +486,83 @@ def make_handler(
             settings = replace(self._edited(), web_lock=True)
             self._send_cached(modes.png_bytes(self._context(settings)), "image/png")
 
-        def _e6(self):
-            # The loop's page, not a render of its own: it is already dithered, paced
-            # and held through an outage.
-            nonlocal packed
-            settings = store.get()
-            if not settings.external_panel:
-                self._send(404, b"not found", "text/plain")
-                return
-            frame = status.frame
+        def _client_headers(self) -> dict[str, str]:
+            """The Rotation setting and the frame's local time, on every answer to an
+            external panel's client. A refusal and a 304 carry them too: the client draws
+            its own message then, and may have kept its ETag through a deep sleep but not
+            which way it hangs. The time spares a battery client NTP and a timezone."""
+            return {
+                "Fugleramme-Rotation": str(store.get().rotation),
+                "Fugleramme-Time": datetime.now().astimezone().isoformat(timespec="seconds"),
+            }
+
+        def _external_frame(self) -> Frame | None:
+            """The loop's page for an external panel, or None once refused. Not a
+            render of its own: it is already dithered, paced and held through an outage."""
+            if not store.get().external_panel:
+                self._send(404, b"not found", "text/plain", self._client_headers())
+                return None
+            frame = status.frame  # once: the loop may hand over a page between two reads
             if frame is None:
-                self._send(503, b"no page rendered yet", "text/plain")
+                self._send(503, b"no page rendered yet", "text/plain", self._client_headers())
+            return frame
+
+        def _e6(self):
+            nonlocal packed
+            frame = self._external_frame()
+            if frame is None:
                 return
-            poll = settings.refresh_minutes
+            if tuple(sorted(frame[0].size, reverse=True)) not in e6.GLASSES:
+                refusal = b'/frame.e6 is only for the 7.3", 7.5" and 13.3" panels'
+                self._send(404, refusal, "text/plain", self._client_headers())
+                return
+            poll = store.get().refresh_minutes
             if packed is None or packed[0] is not frame or packed[1] != poll:
                 packed = (frame, poll, e6.encode(*frame, poll))
-            self._send_cached(packed[2], "application/octet-stream")
+            self._send_cached(packed[2], "application/octet-stream", self._client_headers())
+
+        def _frame_png(self):
+            # For a panel driven through inky: in the panel's native orientation, so it
+            # can be pushed through set_image without rotating.
+            nonlocal pictured
+            frame = self._external_frame()
+            if frame is None:
+                return
+            if pictured is None or pictured[0] is not frame:
+                buffer = io.BytesIO()
+                to_glass(*frame).save(buffer, format="PNG")
+                pictured = (frame, buffer.getvalue())
+            self._send_cached(pictured[1], "image/png", self._client_headers())
 
         def _state(self):
             # Cheap enough to poll: one grouped query, no render.
-            token = modes.token(modes.state_key(self._context(store.get())))
+            settings = store.get()
+            shown = self._setup_shown()
+            key = (
+                (
+                    "wifi",
+                    shown.name,
+                    shown.password,
+                    shown.error,
+                    settings.web_size(glass(settings)),
+                    settings.margin,
+                )
+                if shown is not None
+                else (
+                    modes.state_key(self._context(under_test(settings, status.testing()))),
+                    status.mat_test is not None,
+                )
+            )
+            token = modes.token(key)
             self._send(200, json.dumps({"token": token}).encode(), JSON)
+
+        def _info(self):
+            # Open like the page it describes. The setup screen has no birds to list.
+            if self._setup_shown() is not None:
+                self._send(200, b"", HTML)
+                return
+            settings = store.get()
+            self._send(200, admin.info(self._context(settings), settings).encode(), HTML)
 
         def _species(self):
             ctx = self._context(self._edited())
@@ -401,7 +590,7 @@ def make_handler(
                 self._context(settings),
                 settings,
                 status,
-                resolution_of(panel),
+                resolution_of(panel, settings.external_panel_size),
                 panel is not None,
                 store.path.parent,
                 self._query().get("refused", [""])[0],
@@ -426,15 +615,21 @@ def make_handler(
         def _paper(self):
             self._send_cached(paper_png(), "image/png")
 
+        def _title(self):
+            self._send_cached(_title_font(), "font/ttf")
+
         def _health(self):
             self._send(200, b"ok", "text/plain")
 
         ROUTES: ClassVar[dict] = {
             "/collage.png": _page_png,
             "/frame.e6": _e6,
+            "/frame.png": _frame_png,
             "/preview.png": _preview_png,
             "/state": _state,
+            "/info": _info,
             "/paper.png": _paper,
+            "/title.ttf": _title,
             "/species": _species,
             "/stations": _stations,
             "/admin": _admin,
@@ -443,6 +638,9 @@ def make_handler(
         }
 
         def do_GET(self):
+            if self._on_hotspot():
+                self._portal()
+                return
             route = urlparse(self.path).path
             if route == LOGIN:
                 if self._allowed():
@@ -499,6 +697,9 @@ def make_handler(
             # keep_blank_values: an emptied field is a change, not an absent one.
             # "None" for the second language and a cleared credential both post blank.
             form = parse_qs(body, keep_blank_values=True)
+            if self._on_hotspot():
+                self._portal(form)
+                return
             if route == LOGIN:
                 self._sign_in(form)
                 return
@@ -513,10 +714,31 @@ def make_handler(
                     store.update(session_secret=secrets.token_urlsafe(32))
                 self._redirect(LOGIN, _set_cookie("", 0))
                 return
+            if route == "/press":
+                if not store.get().external_panel:
+                    self._send(404, b"not found", "text/plain")
+                    return
+                refused, code = self._press_refused(form)
+                if refused:
+                    self._send(code, refused.encode(), "text/plain", _retry_after(code))
+                    return
+                button = form.get("button", [""])[0]
+                if button not in buttons.LABELS:
+                    self._send(400, b"no such button", "text/plain")
+                    return
+                buttons.press(button, store, images_dir)
+                self._send(204, b"", "text/plain")
+                return
             # POST, not a query: the connection test carries a password.
             if route == "/detector":
                 answer = admin.connection(form, store.get())
                 self._send(200, json.dumps(answer).encode(), JSON)
+                return
+            if route == "/mat-test":
+                edited = merged(store.get(), **admin.form_changes(form))
+                until = time.monotonic() + MAT_TEST_SECONDS
+                status.mat_test = MatTest(edited.margin, edited.glass_margins(), until)
+                self._send(204, b"", "text/plain")
                 return
             if route != "/admin":
                 self._send(404, b"not found", "text/plain")
@@ -546,6 +768,7 @@ def make_handler(
                 if password is not None and password != store.get().admin_password:
                     changes["session_secret"] = secrets.token_urlsafe(32)
                 store.update(**changes)
+                status.mat_test = None
             self._redirect("/admin")
 
     return Handler
@@ -559,10 +782,13 @@ def serve(
     store: SettingsStore,
     panel: Panel | None = None,
     status: Status | None = None,
+    setup: wifi.Setup | None = None,
 ) -> ThreadingHTTPServer:
     """Start the kiosk on a daemon thread. Port 0 asks the OS for one - read it
     back from `server_address[1]`."""
-    handler = make_handler(source, images_dir, store, panel, status or Status())
+    # Where a phone finds the frame once the setup hotspot has put it on a network.
+    home = f"http://{socket.gethostname()}.local:{port}"
+    handler = make_handler(source, images_dir, store, panel, status or Status(), setup, home)
     httpd = ThreadingHTTPServer((host, port), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd

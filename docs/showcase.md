@@ -43,6 +43,12 @@ Frames people have running around the world. Click one to open it.
     </a>
   </figure>
   <figure>
+    <a href="https://fugleramme-bergen.arnegiacomo.dev">
+      <img src="https://fugleramme-bergen.arnegiacomo.dev/collage.png" alt="The frame reading five BirdWeather stations around Bergen, Norway" loading="lazy" referrerpolicy="no-referrer">
+      <figcaption>Bergen, Norway, five BirdWeather stations <small>fugleramme-bergen.arnegiacomo.dev</small></figcaption>
+    </a>
+  </figure>
+  <figure>
     <a href="https://birdies.semmel.org">
       <img src="https://birdies.semmel.org/collage.png" alt="The frame in Möhlin, Switzerland" loading="lazy" referrerpolicy="no-referrer">
       <figcaption>Möhlin, Switzerland <small>birdies.semmel.org</small></figcaption>
@@ -96,9 +102,24 @@ Frames people have running around the world. Click one to open it.
       <figcaption>Victoria, British Columbia, Canada <small>fugleramme.seanjones.dev</small></figcaption>
     </a>
   </figure>
+  <figure>
+    <a href="https://birds.familleseux.net">
+      <img src="https://birds.familleseux.net/collage.png" alt="The frame in Sarthe, France" loading="lazy" referrerpolicy="no-referrer">
+      <figcaption>Sarthe, France <small>birds.familleseux.net</small></figcaption>
+    </a>
+  </figure>
+  <figure>
+    <a href="https://www.benfieldwines.com/birds.html">
+      <img src="https://www.benfieldwines.com/birds/birds.png" alt="The frame in Swanton, Ohio, USA" loading="lazy" referrerpolicy="no-referrer">
+      <figcaption>Swanton, Ohio, USA <small>benfieldwines.com/birds.html</small></figcaption>
+    </a>
+  </figure>
 </div>
 
 Running one yourself and want to share with others? Post the link in
 [Want to share your frame?](https://github.com/arnegiacomo/fugleramme/discussions/146) or open a PR adding it here.
 Listing a frame means visitors to this page load its collage straight from your
 Pi, so expect some image traffic.
+
+Before you share your frame, [set a password on the admin page](operations.md#enabling-authentication-for-the-admin-page)
+or make sure it can't be reached from the internet. Otherwise anyone can change your settings, and the frame shouldn't be listed here.
